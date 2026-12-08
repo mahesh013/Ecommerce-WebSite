@@ -1,0 +1,14 @@
+﻿.announcement {
+  height: 34px;
+  background: #52685b;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 10px;
+  letter-spacing: 0.07em;
+}
+.announcement span {
+  color: #e6c58e;
+}

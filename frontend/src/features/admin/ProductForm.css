@@ -1,0 +1,66 @@
+﻿.product-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 9px;
+  color: #656b61;
+  margin-bottom: 12px;
+}
+.product-form input,
+.product-form select,
+.product-form textarea {
+  border: 1px solid #deddd5;
+  background: #fffefa;
+  padding: 10px;
+  font-size: 10px;
+  color: #39433c;
+  min-width: 0;
+  border-radius: 0;
+}
+.product-form textarea {
+  resize: vertical;
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.optional-label {
+  color: #999;
+}
+.add-product-button {
+  width: 100%;
+  min-height: 40px;
+  margin-top: 1px;
+}
+.button {
+  background: #52685b;
+  color: #fff;
+  border: 0;
+  padding: 0 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  cursor: pointer;
+  font-size: 11px;
+}
+.admin-subhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e5e2da;
+  margin-bottom: 13px;
+}
+.admin-subhead h3 {
+  font:
+    500 17px 'Playfair Display',
+    serif;
+  margin: 0;
+}
+.admin-subhead > span {
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  color: #8d9086;
+}

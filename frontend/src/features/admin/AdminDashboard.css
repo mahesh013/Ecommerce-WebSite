@@ -1,0 +1,128 @@
+﻿.admin-page {
+  min-height: 100vh;
+  background: #f4f2ec;
+}
+.admin-page-header {
+  height: 76px;
+  padding: 0 max(6%, calc((100% - 1120px) / 2));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #faf9f6;
+  border-bottom: 1px solid #e7e4dc;
+}
+.admin-page-header .wordmark {
+  font-size: 30px;
+}
+.back-to-shop {
+  font-size: 11px;
+  color: #52685b;
+  text-decoration: none;
+}
+.admin-panel {
+  width: min(1100px, calc(100% - 40px));
+  margin: 40px auto;
+  background: #faf9f6;
+  padding: 36px 42px 25px;
+  box-shadow: 0 8px 35px #2c34200b;
+}
+.admin-title h1 {
+  font:
+    500 35px 'Playfair Display',
+    serif;
+  color: #303b34;
+  margin: 10px 0 5px;
+}
+.admin-title p {
+  font-size: 11px;
+  color: #83867d;
+}
+.admin-title .eyebrow {
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  color: #758176;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.admin-title .eyebrow i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #b98658;
+}
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 25px 0;
+}
+.admin-stats > div {
+  background: #f0eee7;
+  padding: 13px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.admin-stats span {
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  color: #8d9086;
+}
+.admin-stats strong {
+  font:
+    500 23px 'Playfair Display',
+    serif;
+  color: #435547;
+}
+.admin-columns {
+  display: grid;
+  grid-template-columns: 0.88fr 1.12fr;
+  gap: 35px;
+}
+.admin-footnote {
+  font-size: 9px;
+  color: #8a8d84;
+  border-top: 1px solid #e7e4dd;
+  padding-top: 13px;
+  margin-top: 20px;
+}
+@media (max-width: 900px) {
+  .admin-panel {
+    padding: 28px;
+  }
+  .admin-columns {
+    gap: 20px;
+  }
+}
+@media (max-width: 650px) {
+  .admin-page-header {
+    padding: 0 5%;
+    height: 66px;
+  }
+  .admin-panel {
+    width: 100%;
+    margin: 0;
+    padding: 26px 18px;
+    box-shadow: none;
+  }
+  .admin-title h1 {
+    font-size: 28px;
+  }
+  .admin-stats {
+    gap: 7px;
+  }
+  .admin-stats > div {
+    padding: 11px 9px;
+  }
+  .admin-stats span {
+    font-size: 7px;
+  }
+  .admin-columns {
+    grid-template-columns: 1fr;
+  }
+  .product-form {
+    padding-bottom: 18px;
+    border-bottom: 1px solid #e4e1d9;
+  }
+}

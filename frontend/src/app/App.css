@@ -1,0 +1,31 @@
+﻿.site-shell {
+  max-width: 1600px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: #faf9f6;
+  overflow: hidden;
+}
+.toast {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 12;
+  background: #35473b;
+  color: #fff;
+  padding: 13px 19px;
+  font-size: 11px;
+  box-shadow: 0 7px 28px #2223;
+  animation: toast-in 0.2s ease-out;
+  white-space: nowrap;
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}

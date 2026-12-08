@@ -1,0 +1,24 @@
+﻿.site-footer {
+  height: 90px;
+  padding: 0 9%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #faf9f6;
+}
+.site-footer .wordmark {
+  font-size: 28px;
+}
+.site-footer > span {
+  font-size: 9px;
+  color: #83867d;
+}
+@media (max-width: 650px) {
+  .site-footer {
+    padding: 0 6%;
+    height: 78px;
+  }
+  .site-footer > span:nth-child(2) {
+    display: none;
+  }
+}

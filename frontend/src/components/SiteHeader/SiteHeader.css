@@ -45,14 +45,12 @@
   justify-content: center;
   gap: 28px;
 }
-.header-nav a,
-.admin-link {
+.header-nav a {
   color: #655849;
   font-size: 10px;
   text-decoration: none;
 }
-.header-nav a:hover,
-.admin-link:hover {
+.header-nav a:hover {
   color: #a27e43;
 }
 .header-search {
@@ -146,8 +144,5 @@
   .header-actions {
     grid-column: 2;
     grid-row: 1;
-  }
-  .admin-link {
-    display: none;
   }
 }

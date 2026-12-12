@@ -1,5 +1,6 @@
 ﻿import { useMemo, useState } from 'react'
 import type { Product } from '../../types/shop'
+import type { Collection } from '../../services/api'
 import { ProductCard } from '../../components/ProductCard/ProductCard'
 import { ProductDetails } from './ProductDetails/ProductDetails'
 import './ProductCatalog.css'
@@ -8,15 +9,17 @@ type Props = {
   products: Product[]
   query: string
   onAdd: (product: Product) => void
+  collections?: Collection[]
 }
 
-export function ProductCatalog({ products, query, onAdd }: Props) {
+export function ProductCatalog({ products, query, onAdd, collections = [] }: Props) {
   const [category, setCategory] = useState('All sarees')
   const [color, setColor] = useState('All colours')
   const [availability, setAvailability] = useState(false)
   const [sort, setSort] = useState('Featured')
   const [maxPrice, setMaxPrice] = useState('')
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null)
+  const [collectionId, setCollectionId] = useState<number | null>(null)
 
   const categories = [
     'All sarees',
@@ -43,12 +46,17 @@ export function ProductCatalog({ products, query, onAdd }: Props) {
       const matchesColor = color === 'All colours' || product.color === color
       const matchesAvailability = !availability || product.stock > 0
       const matchesPrice = !maxPrice || product.price <= Number(maxPrice)
+      const activeCollection = collections.find((item) => item.id === collectionId)
+      const matchesCollection =
+        !activeCollection ||
+        activeCollection.products.some((item) => item.id === product.id)
       return (
         matchesCategory &&
         matchesSearch &&
         matchesColor &&
         matchesAvailability &&
-        matchesPrice
+        matchesPrice &&
+        matchesCollection
       )
     })
 
@@ -56,7 +64,17 @@ export function ProductCatalog({ products, query, onAdd }: Props) {
     if (sort === 'Price: high to low') filtered.sort((a, b) => b.price - a.price)
     if (sort === 'Name') filtered.sort((a, b) => a.name.localeCompare(b.name))
     return filtered
-  }, [products, category, color, availability, maxPrice, query, sort])
+  }, [
+    products,
+    collections,
+    collectionId,
+    category,
+    color,
+    availability,
+    maxPrice,
+    query,
+    sort,
+  ])
 
   return (
     <section className="shop-section" id="shop">
@@ -79,6 +97,27 @@ export function ProductCatalog({ products, query, onAdd }: Props) {
           </button>
         ))}
       </div>
+      {collections.length > 0 && (
+        <div className="category-tabs" aria-label="Browse curated collections">
+          <button
+            className={collectionId === null ? 'category-tab selected' : 'category-tab'}
+            onClick={() => setCollectionId(null)}
+          >
+            All curated collections
+          </button>
+          {collections.map((item) => (
+            <button
+              key={item.id}
+              className={
+                collectionId === item.id ? 'category-tab selected' : 'category-tab'
+              }
+              onClick={() => setCollectionId(item.id)}
+            >
+              {item.name}
+            </button>
+          ))}
+        </div>
+      )}
 
       <div className="filter-bar">
         <span className="result-count">{visibleProducts.length} sarees</span>

@@ -17,3 +17,16 @@
   font-size: 10px;
   white-space: nowrap;
 }
+.store-offer-strip {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: #f1eee5;
+  color: #48584d;
+  padding: 13px 18px;
+  font-size: 12px;
+}
+.store-offer-strip strong {
+  font-weight: 600;
+}

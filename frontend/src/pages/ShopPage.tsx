@@ -1,14 +1,16 @@
 ﻿import type { Product } from '../types/shop'
 import { ProductCatalog } from '../features/products/ProductCatalog'
+import type { Collection } from '../services/api'
 import './ShopPage.css'
 
 type Props = {
   products: Product[]
   query: string
   onAdd: (product: Product) => void
+  collections?: Collection[]
 }
 
-export function ShopPage({ products, query, onAdd }: Props) {
+export function ShopPage({ products, query, onAdd, collections = [] }: Props) {
   return (
     <>
       <section className="vayra-hero">
@@ -30,7 +32,12 @@ export function ShopPage({ products, query, onAdd }: Props) {
         <span className="hero-caption">PAITHANI · A LIVING TEXTILE HERITAGE</span>
       </section>
 
-      <ProductCatalog products={products} query={query} onAdd={onAdd} />
+      <ProductCatalog
+        products={products}
+        query={query}
+        onAdd={onAdd}
+        collections={collections}
+      />
 
       <section className="heritage-note" id="heritage">
         <span className="heritage-rule" />

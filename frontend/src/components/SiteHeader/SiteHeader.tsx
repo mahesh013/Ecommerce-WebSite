@@ -54,16 +54,6 @@ export function SiteHeader({
         <button className="bag-button" onClick={onOpenCart}>
           Cart <span className="bag-count">{count}</span>
         </button>
-        <a
-          className="admin-link"
-          href="/admin"
-          onClick={(event) => {
-            event.preventDefault()
-            onNavigate('/admin')
-          }}
-        >
-          Admin
-        </a>
       </div>
     </header>
   )

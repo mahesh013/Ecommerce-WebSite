@@ -1,55 +1,375 @@
+import { useState } from 'react'
 import type { Product } from '../../types/shop'
-import { InventoryList } from './InventoryList'
-import { ProductForm } from './ProductForm'
+import type { Account, Collection, Offer } from '../../services/api'
 import './AdminDashboard.css'
 
-type Props = {
+type Store = {
   products: Product[]
-  onCreate: (product: Omit<Product, 'id'>) => void
-  onUpdate: (id: number, updates: Pick<Product, 'price' | 'stock'>) => void
+  collections: Collection[]
+  offers: Offer[]
+  createProduct: (p: Omit<Product, 'id'>) => Promise<void>
+  updateProduct: (id: number, p: Partial<Product>) => Promise<void>
+  deleteProduct: (id: number) => Promise<void>
+  saveCollection: (c: Partial<Collection> & Pick<Collection, 'name'>) => Promise<void>
+  deleteCollection: (id: number) => Promise<void>
+  saveOffer: (
+    o: Partial<Offer> & Pick<Offer, 'title' | 'discountType' | 'value'>,
+  ) => Promise<void>
+  deleteOffer: (id: number) => Promise<void>
+}
+type Props = Store & {
+  account: Account
+  onLogout: () => void
   onNotify: (message: string) => void
 }
-
-export function AdminDashboard({ products, onCreate, onUpdate, onNotify }: Props) {
+const field = (label: string, name: string, type = 'text', required = false) => (
+  <label className="store-field">
+    {label}
+    <input name={name} type={type} required={required} />
+  </label>
+)
+function formValues(form: HTMLFormElement) {
+  return Object.fromEntries(new FormData(form).entries())
+}
+export function AdminDashboard(props: Props) {
+  const {
+    products,
+    collections,
+    offers,
+    createProduct,
+    updateProduct,
+    deleteProduct,
+    saveCollection,
+    deleteCollection,
+    saveOffer,
+    deleteOffer,
+    account,
+    onLogout,
+    onNotify,
+  } = props
+  const [tab, setTab] = useState<'products' | 'collections' | 'offers'>('products')
+  async function submit(
+    event: React.FormEvent<HTMLFormElement>,
+    task: (values: Record<string, FormDataEntryValue>) => Promise<void>,
+    success: string,
+  ) {
+    event.preventDefault()
+    try {
+      await task(formValues(event.currentTarget))
+      event.currentTarget.reset()
+      onNotify(success)
+    } catch (error) {
+      onNotify(error instanceof Error ? error.message : 'Could not save changes.')
+    }
+  }
   return (
     <main className="admin-page">
       <header className="admin-page-header">
         <a href="/" className="admin-wordmark">
           VAYRA
         </a>
-        <span>PAITHANI CATALOGUE</span>
-        <a href="/" className="back-to-shop">
-          Back to collection
-        </a>
+        <span>PRIVATE STORE MANAGEMENT</span>
+        <div className="admin-user">
+          {account.fullName}
+          <button onClick={onLogout}>Sign out</button>
+        </div>
       </header>
       <section className="admin-panel">
         <div className="admin-title">
           <span className="admin-kicker">STORE MANAGEMENT</span>
-          <h1>Manage the VAYRA collection</h1>
-          <p>Keep saree details, listed prices and stock up to date.</p>
+          <h1>Manage your collections</h1>
+          <p>Add products, organise collections and publish offers for the storefront.</p>
         </div>
-        <div className="admin-stats">
-          <div>
-            <span>LISTINGS</span>
-            <strong>{products.length}</strong>
+        <nav className="store-tabs">
+          {(['products', 'collections', 'offers'] as const).map((item) => (
+            <button
+              className={tab === item ? 'active' : ''}
+              key={item}
+              onClick={() => setTab(item)}
+            >
+              {item[0].toUpperCase() + item.slice(1)}
+            </button>
+          ))}
+        </nav>
+        {tab === 'products' && (
+          <div className="store-management">
+            <form
+              className="store-form"
+              onSubmit={(event) =>
+                submit(
+                  event,
+                  async (d) =>
+                    createProduct({
+                      name: String(d.name),
+                      category: String(d.category),
+                      price: Number(d.price),
+                      stock: Number(d.stock),
+                      image: String(d.image || ''),
+                      description: String(d.description || ''),
+                      badge: String(d.badge || ''),
+                      color: String(d.color || ''),
+                      motif: String(d.motif || ''),
+                      border: '',
+                      fabric: '',
+                      origin: '',
+                      craftDetails: '',
+                      blousePiece: '',
+                    }),
+                  'Product added to the shop.',
+                )
+              }
+            >
+              <h2>Add a product</h2>
+              {field('Product name', 'name', 'text', true)}
+              {field('Category', 'category', 'text', true)}
+              {field('Price (INR)', 'price', 'number', true)}
+              {field('Stock', 'stock', 'number', true)}
+              {field('Image URL', 'image', 'url')}
+              {field('Badge / offer label', 'badge')}
+              {field('Colour', 'color')}
+              {field('Motif', 'motif')}
+              <label className="store-field">
+                Description
+                <textarea name="description" />
+              </label>
+              <button className="store-submit">Add product</button>
+            </form>
+            <div className="store-list">
+              <h2>Live products ({products.length})</h2>
+              {products.map((p) => (
+                <article className="store-row" key={p.id}>
+                  <img src={p.image} alt="" />
+                  <div>
+                    <strong>{p.name}</strong>
+                    <small>
+                      {p.category} · INR {p.price.toLocaleString('en-IN')} · {p.stock} in
+                      stock
+                    </small>
+                  </div>
+                  <button
+                    onClick={() => {
+                      const price = prompt('Update price (INR)', String(p.price))
+                      if (price === null) return
+                      const stock = prompt('Update stock quantity', String(p.stock))
+                      if (stock === null) return
+                      void updateProduct(p.id, {
+                        price: Number(price),
+                        stock: Number(stock),
+                      })
+                        .then(() => onNotify('Product updated.'))
+                        .catch(() => onNotify('Could not update product.'))
+                    }}
+                  >
+                    Edit
+                  </button>
+                  <button
+                    onClick={() => {
+                      if (confirm(`Remove ${p.name} from the shop?`))
+                        void deleteProduct(p.id)
+                          .then(() => onNotify('Product removed.'))
+                          .catch(() => onNotify('Could not remove product.'))
+                    }}
+                  >
+                    Remove
+                  </button>
+                </article>
+              ))}
+            </div>
           </div>
-          <div>
-            <span>PIECES IN STOCK</span>
-            <strong>{products.reduce((sum, product) => sum + product.stock, 0)}</strong>
+        )}
+        {tab === 'collections' && (
+          <div className="store-management">
+            <form
+              className="store-form"
+              onSubmit={(event) =>
+                submit(
+                  event,
+                  async (d) =>
+                    saveCollection({
+                      name: String(d.name),
+                      description: String(d.description || ''),
+                      coverImageUrl: String(d.coverImageUrl || ''),
+                      productIds: String(d.productIds || '')
+                        .split(',')
+                        .map(Number)
+                        .filter(Boolean),
+                      is_active: true,
+                      display_order: 0,
+                    }),
+                  'Collection created.',
+                )
+              }
+            >
+              <h2>Create a collection</h2>
+              {field('Collection name', 'name', 'text', true)}
+              {field('Cover image URL', 'coverImageUrl', 'url')}
+              <label className="store-field">
+                Description
+                <textarea name="description" />
+              </label>
+              <label className="store-field">
+                Product IDs (comma separated)
+                <input name="productIds" placeholder="1, 2, 3" />
+              </label>
+              <button className="store-submit">Add collection</button>
+            </form>
+            <div className="store-list">
+              <h2>Collections ({collections.length})</h2>
+              {collections.map((c) => (
+                <article className="store-row" key={c.id}>
+                  <div>
+                    <strong>{c.name}</strong>
+                    <small>
+                      {c.products.length} products · {c.is_active ? 'Visible' : 'Hidden'}
+                    </small>
+                  </div>
+                  <button
+                    onClick={() => {
+                      const name = prompt('Collection name', c.name)
+                      if (name === null) return
+                      const description = prompt('Description', c.description)
+                      if (description === null) return
+                      const image = prompt('Cover image URL', c.coverImageUrl)
+                      if (image === null) return
+                      const ids = prompt(
+                        'Product IDs separated by commas',
+                        c.products.map((p) => p.id).join(', '),
+                      )
+                      if (ids === null) return
+                      void saveCollection({
+                        ...c,
+                        name,
+                        description,
+                        coverImageUrl: image,
+                        productIds: ids.split(',').map(Number).filter(Boolean),
+                      })
+                        .then(() => onNotify('Collection updated.'))
+                        .catch(() => onNotify('Could not update collection.'))
+                    }}
+                  >
+                    Edit
+                  </button>
+                  <button
+                    onClick={() =>
+                      void saveCollection({ ...c, is_active: !c.is_active })
+                        .then(() => onNotify('Collection visibility updated.'))
+                        .catch(() => onNotify('Could not update collection.'))
+                    }
+                  >
+                    {c.is_active ? 'Hide' : 'Show'}
+                  </button>
+                  <button
+                    onClick={() => {
+                      if (confirm(`Remove collection ${c.name}?`))
+                        void deleteCollection(c.id)
+                          .then(() => onNotify('Collection removed.'))
+                          .catch(() => onNotify('Could not remove collection.'))
+                    }}
+                  >
+                    Remove
+                  </button>
+                </article>
+              ))}
+            </div>
           </div>
-          <div>
-            <span>LOW STOCK</span>
-            <strong>{products.filter((product) => product.stock < 3).length}</strong>
+        )}
+        {tab === 'offers' && (
+          <div className="store-management">
+            <form
+              className="store-form"
+              onSubmit={(event) =>
+                submit(
+                  event,
+                  async (d) =>
+                    saveOffer({
+                      title: String(d.title),
+                      description: String(d.description || ''),
+                      discountType: String(d.discountType) as Offer['discountType'],
+                      value: Number(d.value),
+                      is_active: true,
+                      startsAt: null,
+                      endsAt: null,
+                      collectionIds: String(d.collectionIds || '')
+                        .split(',')
+                        .map(Number)
+                        .filter(Boolean),
+                    }),
+                  'Offer published.',
+                )
+              }
+            >
+              <h2>Add a storefront offer</h2>
+              {field('Offer title', 'title', 'text', true)}
+              {field('Description', 'description')}
+              <label className="store-field">
+                Offer type
+                <select name="discountType">
+                  <option value="percentage">Percentage</option>
+                  <option value="fixed">Amount (INR)</option>
+                </select>
+              </label>
+              {field('Value', 'value', 'number', true)}
+              <label className="store-field">
+                Collection IDs (comma separated, optional)
+                <input name="collectionIds" placeholder="1, 2" />
+              </label>
+              <p className="store-hint">
+                Offers are informational only. Checkout and payment are not enabled.
+              </p>
+              <button className="store-submit">Publish offer</button>
+            </form>
+            <div className="store-list">
+              <h2>Offers ({offers.length})</h2>
+              {offers.map((o) => (
+                <article className="store-row" key={o.id}>
+                  <div>
+                    <strong>{o.title}</strong>
+                    <small>
+                      {o.discountType === 'percentage'
+                        ? `${o.value}% off`
+                        : `INR ${o.value} off`}{' '}
+                      · {o.is_active ? 'Active' : 'Paused'}
+                    </small>
+                  </div>
+                  <button
+                    onClick={() => {
+                      const title = prompt('Offer title', o.title)
+                      if (title === null) return
+                      const description = prompt('Offer description', o.description)
+                      if (description === null) return
+                      const value = prompt('Offer value', String(o.value))
+                      if (value === null) return
+                      void saveOffer({ ...o, title, description, value: Number(value) })
+                        .then(() => onNotify('Offer updated.'))
+                        .catch(() => onNotify('Could not update offer.'))
+                    }}
+                  >
+                    Edit
+                  </button>
+                  <button
+                    onClick={() =>
+                      void saveOffer({ ...o, is_active: !o.is_active })
+                        .then(() => onNotify('Offer status updated.'))
+                        .catch(() => onNotify('Could not update offer.'))
+                    }
+                  >
+                    {o.is_active ? 'Pause' : 'Activate'}
+                  </button>
+                  <button
+                    onClick={() => {
+                      if (confirm(`Remove offer ${o.title}?`))
+                        void deleteOffer(o.id)
+                          .then(() => onNotify('Offer removed.'))
+                          .catch(() => onNotify('Could not remove offer.'))
+                    }}
+                  >
+                    Remove
+                  </button>
+                </article>
+              ))}
+            </div>
           </div>
-        </div>
-        <div className="admin-columns">
-          <ProductForm onCreate={onCreate} onNotify={onNotify} />
-          <InventoryList products={products} onUpdate={onUpdate} onNotify={onNotify} />
-        </div>
-        <div className="admin-footnote">
-          Demo listings use sample images, prices and stock. Verify origin, silk content,
-          zari and craft details before publishing those claims.
-        </div>
+        )}
       </section>
     </main>
   )

@@ -1,61 +1,68 @@
 import { useEffect, useState } from 'react'
-import { AccountMenu } from '../components/AccountMenu'
 import { AnnouncementBar } from '../components/AnnouncementBar/AnnouncementBar'
 import { BottomNav } from '../components/BottomNav'
 import { CartDrawer } from '../components/CartDrawer/CartDrawer'
 import { SiteFooter } from '../components/SiteFooter/SiteFooter'
 import { SiteHeader } from '../components/SiteHeader/SiteHeader'
 import { useCart } from '../hooks/useCart'
-import { useProducts } from '../hooks/useProducts'
-import { AdminPage } from '../pages/AdminPage'
+import { useStore } from '../hooks/useStore'
+import { AdminDashboard } from '../features/admin/AdminDashboard'
+import { AccountPage } from '../pages/AccountPage'
+import { AdminLoginPage } from '../pages/AdminLoginPage'
 import { ShopPage } from '../pages/ShopPage'
 import type { Product } from '../types/shop'
+import type { Account } from '../services/api'
+import { json, request } from '../services/api'
 import './App.css'
 
 function App() {
   const [path, setPath] = useState(window.location.pathname)
   const [query, setQuery] = useState('')
   const [selectionOpen, setSelectionOpen] = useState(false)
-  const [accountOpen, setAccountOpen] = useState(false)
   const [notice, setNotice] = useState('')
-  const { products, addProduct, updateProduct } = useProducts()
-  const selection = useCart(products)
-
+  const [account, setAccount] = useState<Account | null>(null)
+  const [authReady, setAuthReady] = useState(false)
+  const store = useStore()
+  const selection = useCart(store.products)
   useEffect(() => {
-    const onPop = () => setPath(window.location.pathname)
-    window.addEventListener('popstate', onPop)
-    return () => window.removeEventListener('popstate', onPop)
+    const pop = () => setPath(location.pathname)
+    addEventListener('popstate', pop)
+    void request<{ user: Account }>('/auth/me/')
+      .then((result) => setAccount(result.user))
+      .catch(() => setAccount(null))
+      .finally(() => setAuthReady(true))
+    return () => removeEventListener('popstate', pop)
   }, [])
-
   useEffect(() => {
     if (!notice) return
-    const timer = window.setTimeout(() => setNotice(''), 2400)
-    return () => window.clearTimeout(timer)
+    const timer = setTimeout(() => setNotice(''), 2600)
+    return () => clearTimeout(timer)
   }, [notice])
-
-  function navigate(nextPath: string) {
-    window.history.pushState({}, '', nextPath)
-    setPath(nextPath)
-    window.scrollTo(0, 0)
+  function navigate(to: string) {
+    history.pushState({}, '', to)
+    setPath(to)
+    scrollTo(0, 0)
   }
-
-  function addToSelection(product: Product) {
+  function add(product: Product) {
     setNotice(
       selection.add(product)
         ? 'Added to your selection'
-        : 'This saree is currently unavailable.',
+        : 'This item is currently unavailable.',
     )
   }
-
-  function scrollToSarees() {
-    document.getElementById('shop')?.scrollIntoView({ behavior: 'smooth' })
+  async function logout() {
+    await request('/auth/logout/', json('POST'))
+    setAccount(null)
+    navigate('/admin/login')
   }
-
-  const isAdmin = path.startsWith('/admin')
-
+  const adminRoute = path === '/admin' || path.startsWith('/admin/')
+  const accountRoute = path === '/account'
+  const adminAllowed = account?.isAdmin === true
   return (
-    <div className={isAdmin ? 'site-shell' : 'site-shell has-bottom-nav'}>
-      {!isAdmin && (
+    <div
+      className={adminRoute || accountRoute ? 'site-shell' : 'site-shell has-bottom-nav'}
+    >
+      {!adminRoute && !accountRoute && (
         <>
           <AnnouncementBar />
           <SiteHeader
@@ -63,50 +70,78 @@ function App() {
             query={query}
             onSearch={setQuery}
             onNavigate={navigate}
-            onOpenAccount={() => setAccountOpen(true)}
+            onOpenAccount={() => navigate('/account')}
             onOpenCart={() => setSelectionOpen(true)}
           />
         </>
       )}
-
-      {isAdmin ? (
-        <AdminPage
-          products={products}
-          onCreate={addProduct}
-          onUpdate={updateProduct}
-          onNotify={setNotice}
+      {accountRoute ? (
+        <AccountPage
+          account={account?.isAdmin ? null : account}
+          onAccount={setAccount}
+          onBack={() => navigate('/')}
         />
+      ) : adminRoute ? (
+        !authReady ? (
+          <main className="admin-panel">Loading store access…</main>
+        ) : adminAllowed && path === '/admin' ? (
+          <AdminDashboard
+            {...store}
+            account={account!}
+            onLogout={() => void logout()}
+            onNotify={setNotice}
+          />
+        ) : (
+          <AdminLoginPage
+            onLogin={(user) => {
+              setAccount(user)
+              navigate('/admin')
+            }}
+          />
+        )
       ) : (
         <>
           <main id="top">
-            <ShopPage products={products} query={query} onAdd={addToSelection} />
+            <ShopPage
+              products={store.products}
+              query={query}
+              onAdd={add}
+              collections={store.collections}
+            />
+            {store.offers.filter((o) => o.is_active).length > 0 && (
+              <section className="store-offer-strip">
+                {store.offers
+                  .filter((o) => o.is_active)
+                  .map((o) => (
+                    <span key={o.id}>
+                      <strong>{o.title}</strong> ·{' '}
+                      {o.description ||
+                        `${o.discountType === 'percentage' ? `${o.value}% off` : `₹${o.value} off`} on selected collections`}
+                    </span>
+                  ))}
+              </section>
+            )}
           </main>
           <SiteFooter onNavigate={navigate} />
           <BottomNav
             count={selection.count}
-            onHome={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            onSarees={scrollToSarees}
-            onAccount={() => setAccountOpen(true)}
+            onHome={() => scrollTo({ top: 0, behavior: 'smooth' })}
+            onSarees={() =>
+              document.getElementById('shop')?.scrollIntoView({ behavior: 'smooth' })
+            }
+            onAccount={() => navigate('/account')}
             onCart={() => setSelectionOpen(true)}
           />
         </>
       )}
-
       <CartDrawer
         open={selectionOpen}
         items={selection.items}
-        products={products}
+        products={store.products}
         subtotal={selection.subtotal}
         onClose={() => setSelectionOpen(false)}
         onQuantity={selection.changeQuantity}
       />
-      <AccountMenu
-        open={accountOpen}
-        onClose={() => setAccountOpen(false)}
-        onOpenCart={() => setSelectionOpen(true)}
-        onOpenAdmin={() => navigate('/admin')}
-      />
-
       {notice && (
         <div className="toast" role="status">
           {notice}
@@ -115,5 +150,4 @@ function App() {
     </div>
   )
 }
-
 export default App

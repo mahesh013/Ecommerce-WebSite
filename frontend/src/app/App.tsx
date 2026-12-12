@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
+import { AccountMenu } from '../components/AccountMenu'
 import { AnnouncementBar } from '../components/AnnouncementBar/AnnouncementBar'
+import { BottomNav } from '../components/BottomNav'
 import { CartDrawer } from '../components/CartDrawer/CartDrawer'
 import { SiteFooter } from '../components/SiteFooter/SiteFooter'
 import { SiteHeader } from '../components/SiteHeader/SiteHeader'
@@ -14,6 +16,7 @@ function App() {
   const [path, setPath] = useState(window.location.pathname)
   const [query, setQuery] = useState('')
   const [selectionOpen, setSelectionOpen] = useState(false)
+  const [accountOpen, setAccountOpen] = useState(false)
   const [notice, setNotice] = useState('')
   const { products, addProduct, updateProduct } = useProducts()
   const selection = useCart(products)
@@ -44,10 +47,14 @@ function App() {
     )
   }
 
+  function scrollToSarees() {
+    document.getElementById('shop')?.scrollIntoView({ behavior: 'smooth' })
+  }
+
   const isAdmin = path.startsWith('/admin')
 
   return (
-    <div className="site-shell">
+    <div className={isAdmin ? 'site-shell' : 'site-shell has-bottom-nav'}>
       {!isAdmin && (
         <>
           <AnnouncementBar />
@@ -56,6 +63,7 @@ function App() {
             query={query}
             onSearch={setQuery}
             onNavigate={navigate}
+            onOpenAccount={() => setAccountOpen(true)}
             onOpenCart={() => setSelectionOpen(true)}
           />
         </>
@@ -74,6 +82,13 @@ function App() {
             <ShopPage products={products} query={query} onAdd={addToSelection} />
           </main>
           <SiteFooter onNavigate={navigate} />
+          <BottomNav
+            count={selection.count}
+            onHome={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            onSarees={scrollToSarees}
+            onAccount={() => setAccountOpen(true)}
+            onCart={() => setSelectionOpen(true)}
+          />
         </>
       )}
 
@@ -84,6 +99,12 @@ function App() {
         subtotal={selection.subtotal}
         onClose={() => setSelectionOpen(false)}
         onQuantity={selection.changeQuantity}
+      />
+      <AccountMenu
+        open={accountOpen}
+        onClose={() => setAccountOpen(false)}
+        onOpenCart={() => setSelectionOpen(true)}
+        onOpenAdmin={() => navigate('/admin')}
       />
 
       {notice && (

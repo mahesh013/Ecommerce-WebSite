@@ -5,10 +5,18 @@ type Props = {
   query: string
   onSearch: (query: string) => void
   onNavigate: (path: string) => void
+  onOpenAccount: () => void
   onOpenCart: () => void
 }
 
-export function SiteHeader({ count, query, onSearch, onNavigate, onOpenCart }: Props) {
+export function SiteHeader({
+  count,
+  query,
+  onSearch,
+  onNavigate,
+  onOpenAccount,
+  onOpenCart,
+}: Props) {
   return (
     <header className="site-header">
       <a
@@ -40,6 +48,12 @@ export function SiteHeader({ count, query, onSearch, onNavigate, onOpenCart }: P
       </label>
 
       <div className="header-actions">
+        <button className="header-account" onClick={onOpenAccount}>
+          Account
+        </button>
+        <button className="bag-button" onClick={onOpenCart}>
+          Cart <span className="bag-count">{count}</span>
+        </button>
         <a
           className="admin-link"
           href="/admin"
@@ -50,9 +64,6 @@ export function SiteHeader({ count, query, onSearch, onNavigate, onOpenCart }: P
         >
           Admin
         </a>
-        <button className="bag-button" onClick={onOpenCart}>
-          Selection <span className="bag-count">{count}</span>
-        </button>
       </div>
     </header>
   )

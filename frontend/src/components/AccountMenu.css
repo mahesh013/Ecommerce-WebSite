@@ -1,0 +1,87 @@
+﻿.account-backdrop {
+  position: fixed;
+  z-index: 22;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgb(48 39 30 / 45%);
+}
+.account-menu {
+  position: relative;
+  width: min(430px, 100%);
+  padding: 30px 27px 25px;
+  border: 1px solid #e7ddca;
+  border-bottom: 0;
+  background: #fffdf7;
+  box-shadow: 0 -12px 40px rgb(42 32 20 / 12%);
+  animation: account-rise 0.2s ease-out;
+}
+.account-close {
+  position: absolute;
+  top: 15px;
+  right: 17px;
+  width: 31px;
+  height: 31px;
+  border: 1px solid #e1d6c4;
+  border-radius: 50%;
+  background: transparent;
+  color: #59483b;
+  cursor: pointer;
+  font-size: 20px;
+}
+.account-kicker {
+  color: #a18652;
+  font-size: 8px;
+  letter-spacing: 0.16em;
+}
+.account-menu h2 {
+  margin: 10px 0 7px;
+  color: #59483b;
+  font:
+    500 25px 'Playfair Display',
+    serif;
+}
+.account-menu p {
+  margin: 0 0 18px;
+  color: #827869;
+  font-size: 10px;
+}
+.account-selection-button,
+.account-admin-button {
+  width: 100%;
+  min-height: 41px;
+  margin-top: 8px;
+  border: 1px solid #c6ad7a;
+  background: #d6bc83;
+  color: #59483b;
+  cursor: pointer;
+  font-size: 10px;
+}
+.account-admin-button {
+  border-color: #e4dccd;
+  background: transparent;
+}
+@keyframes account-rise {
+  from {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@media (min-width: 761px) {
+  .account-backdrop {
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding: 110px 7% 0;
+    background: transparent;
+  }
+  .account-menu {
+    width: 330px;
+    border-bottom: 1px solid #e7ddca;
+    box-shadow: 0 12px 40px rgb(42 32 20 / 16%);
+  }
+}

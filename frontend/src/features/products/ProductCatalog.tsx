@@ -1,68 +1,64 @@
-﻿import { useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import type { Product } from '../../types/shop'
 import { ProductCard } from '../../components/ProductCard/ProductCard'
 import './ProductCatalog.css'
-type Props = { products: Product[]; onAdd: (product: Product) => void }
-export function ProductCatalog({ products, onAdd }: Props) {
-  const [category, setCategory] = useState('All products'),
-    [query, setQuery] = useState('')
+
+type Props = {
+  products: Product[]
+  query: string
+  onAdd: (product: Product) => void
+}
+
+export function ProductCatalog({ products, query, onAdd }: Props) {
+  const [category, setCategory] = useState('All clothing')
   const categories = [
-    'All products',
-    ...Array.from(new Set(products.map((p) => p.category))),
+    'All clothing',
+    ...Array.from(new Set(products.map((product) => product.category))),
   ]
-  const visible = useMemo(
+  const visibleProducts = useMemo(
     () =>
-      products.filter(
-        (p) =>
-          (category === 'All products' || p.category === category) &&
-          `${p.name} ${p.category}`.toLowerCase().includes(query.toLowerCase()),
-      ),
+      products.filter((product) => {
+        const matchesCategory =
+          category === 'All clothing' || product.category === category
+        const matchesSearch = `${product.name} ${product.category}`
+          .toLowerCase()
+          .includes(query.toLowerCase().trim())
+        return matchesCategory && matchesSearch
+      }),
     [products, category, query],
   )
+
   return (
     <section className="shop-section" id="shop">
-      <div className="section-heading">
+      <div className="shop-heading">
         <div>
-          <span className="eyebrow">
-            <i /> THE GOOD STUFF
-          </span>
-          <h2>
-            Made to be <em>lived in.</em>
-          </h2>
-          <p>Useful, lovely things that earn their place in your everyday.</p>
+          <span className="shop-kicker">THE AANGAN EDIT</span>
+          <h2>Shop all clothing</h2>
         </div>
-        <label className="catalog-search">
-          ⌕{' '}
-          <input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search the shop"
-            aria-label="Search products"
-          />
-        </label>
+        <span className="result-count">{visibleProducts.length} styles</span>
       </div>
-      <div className="shop-toolbar">
-        <div className="category-tabs">
-          {categories.map((c) => (
-            <button
-              key={c}
-              className={category === c ? 'category-tab selected' : 'category-tab'}
-              onClick={() => setCategory(c)}
-            >
-              {c}
-            </button>
-          ))}
-        </div>
-        <span className="result-count">{visible.length} lovely things</span>
-      </div>
-      <div className="product-grid">
-        {visible.map((p) => (
-          <ProductCard key={p.id} product={p} onAdd={onAdd} />
+
+      <div className="category-tabs" aria-label="Filter by category">
+        {categories.map((item) => (
+          <button
+            key={item}
+            className={category === item ? 'category-tab selected' : 'category-tab'}
+            onClick={() => setCategory(item)}
+          >
+            {item}
+          </button>
         ))}
       </div>
-      {!visible.length && (
+
+      <div className="product-grid">
+        {visibleProducts.map((product) => (
+          <ProductCard key={product.id} product={product} onAdd={onAdd} />
+        ))}
+      </div>
+
+      {visibleProducts.length === 0 && (
         <div className="empty-products">
-          Nothing here just yet. Try another search or category.
+          No styles found. Try another search or category.
         </div>
       )}
     </section>

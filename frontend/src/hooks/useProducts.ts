@@ -1,7 +1,7 @@
-﻿import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { starterProducts } from '../features/products/catalog'
 import type { Product } from '../types/shop'
-const KEY = 'morrow-products-inr-v1'
+const KEY = 'aangan-clothing-v2'
 function readProducts(): Product[] {
   try {
     const saved = localStorage.getItem(KEY)

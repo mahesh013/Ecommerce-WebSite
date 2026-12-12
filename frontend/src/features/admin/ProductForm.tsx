@@ -1,4 +1,4 @@
-﻿import type { Product } from '../../types/shop'
+import type { Product } from '../../types/shop'
 import './ProductForm.css'
 type Props = {
   onCreate: (product: Omit<Product, 'id'>) => void
@@ -41,14 +41,17 @@ export function ProductForm({ onCreate, onNotify }: Props) {
         <label>
           Category
           <select name="category">
-            <option>Accessories</option>
-            <option>Home</option>
-            <option>Clothing</option>
-            <option>Wellness</option>
+            <option>Kurtas & Sets</option>
+            <option>Dresses</option>
+            <option>Sarees</option>
+            <option>Shirts</option>
+            <option>Jeans</option>
+            <option>Men</option>
+            <option>Bottomwear</option>
           </select>
         </label>
         <label>
-          Price (₹)
+          Price (INR)
           <input name="price" required type="number" min="0" step="1" placeholder="0" />
         </label>
       </div>
@@ -71,7 +74,7 @@ export function ProductForm({ onCreate, onNotify }: Props) {
         />
       </label>
       <button className="button add-product-button" type="submit">
-        Add to your shop <span>＋</span>
+        Add to your shop <span>ï¼‹</span>
       </button>
     </form>
   )

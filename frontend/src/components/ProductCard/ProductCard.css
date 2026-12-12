@@ -1,10 +1,10 @@
-﻿.product-card {
+.product-card {
   min-width: 0;
 }
 .product-image-wrap {
   position: relative;
   overflow: hidden;
-  aspect-ratio: 0.89;
+  aspect-ratio: 0.76;
   background: #eeece5;
 }
 .product-image-wrap > img {
@@ -14,7 +14,7 @@
   transition: transform 0.5s;
 }
 .product-card:hover .product-image-wrap > img {
-  transform: scale(1.04);
+  transform: scale(1.025);
 }
 .product-badge {
   position: absolute;
@@ -41,8 +41,8 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  opacity: 0;
-  transform: translateY(6px);
+  opacity: 1;
+  transform: none;
   transition: all 0.22s;
   color: #29332f;
 }

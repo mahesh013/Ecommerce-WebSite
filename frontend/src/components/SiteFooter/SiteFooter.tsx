@@ -1,20 +1,22 @@
 ﻿import './SiteFooter.css'
+
 type Props = { onNavigate: (path: string) => void }
+
 export function SiteFooter({ onNavigate }: Props) {
   return (
     <footer className="site-footer">
       <a
         className="wordmark"
         href="/"
-        onClick={(e) => {
-          e.preventDefault()
+        onClick={(event) => {
+          event.preventDefault()
           onNavigate('/')
         }}
       >
-        morrow<span>.</span>
+        aangan<span>.</span>
       </a>
-      <span>Thoughtful things for the everyday.</span>
-      <span>© 2026 Morrow Goods</span>
+      <span>Indian clothing for everyday and celebration.</span>
+      <span>© 2026 Aangan</span>
     </footer>
   )
 }

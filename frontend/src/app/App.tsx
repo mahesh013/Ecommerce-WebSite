@@ -1,41 +1,47 @@
 ﻿import { useEffect, useState } from 'react'
 import { AnnouncementBar } from '../components/AnnouncementBar/AnnouncementBar'
-import { SiteHeader } from '../components/SiteHeader/SiteHeader'
-import { SiteFooter } from '../components/SiteFooter/SiteFooter'
 import { CartDrawer } from '../components/CartDrawer/CartDrawer'
+import { SiteFooter } from '../components/SiteFooter/SiteFooter'
+import { SiteHeader } from '../components/SiteHeader/SiteHeader'
 import { useCart } from '../hooks/useCart'
 import { useProducts } from '../hooks/useProducts'
-import type { Product } from '../types/shop'
-import { ShopPage } from '../pages/ShopPage'
 import { AdminPage } from '../pages/AdminPage'
+import { ShopPage } from '../pages/ShopPage'
+import type { Product } from '../types/shop'
 import './App.css'
+
 function App() {
-  const [path, setPath] = useState(window.location.pathname),
-    [cartOpen, setCartOpen] = useState(false),
-    [notice, setNotice] = useState('')
-  const { products, addProduct, updateProduct } = useProducts(),
-    cart = useCart(products)
+  const [path, setPath] = useState(window.location.pathname)
+  const [query, setQuery] = useState('')
+  const [cartOpen, setCartOpen] = useState(false)
+  const [notice, setNotice] = useState('')
+  const { products, addProduct, updateProduct } = useProducts()
+  const cart = useCart(products)
+
   useEffect(() => {
     const onPop = () => setPath(window.location.pathname)
     window.addEventListener('popstate', onPop)
     return () => window.removeEventListener('popstate', onPop)
   }, [])
+
   useEffect(() => {
     if (!notice) return
     const timer = window.setTimeout(() => setNotice(''), 2400)
     return () => window.clearTimeout(timer)
   }, [notice])
+
   function navigate(nextPath: string) {
     window.history.pushState({}, '', nextPath)
     setPath(nextPath)
     window.scrollTo(0, 0)
   }
+
   function addToCart(product: Product) {
-    setNotice(
-      cart.add(product) ? 'Added to your bag' : 'This item is currently sold out.',
-    )
+    setNotice(cart.add(product) ? 'Added to your bag' : 'This item is sold out.')
   }
+
   const isAdmin = path.startsWith('/admin')
+
   return (
     <div className="site-shell">
       {!isAdmin && (
@@ -43,11 +49,14 @@ function App() {
           <AnnouncementBar />
           <SiteHeader
             count={cart.count}
+            query={query}
+            onSearch={setQuery}
             onNavigate={navigate}
             onOpenCart={() => setCartOpen(true)}
           />
         </>
       )}
+
       {isAdmin ? (
         <AdminPage
           products={products}
@@ -58,11 +67,12 @@ function App() {
       ) : (
         <>
           <main id="top">
-            <ShopPage products={products} onAdd={addToCart} onNotify={setNotice} />
+            <ShopPage products={products} query={query} onAdd={addToCart} />
           </main>
           <SiteFooter onNavigate={navigate} />
         </>
       )}
+
       <CartDrawer
         open={cartOpen}
         items={cart.items}
@@ -72,12 +82,14 @@ function App() {
         onQuantity={cart.changeQuantity}
         onNotify={setNotice}
       />
+
       {notice && (
         <div className="toast" role="status">
-          ✳ &nbsp;{notice}
+          {notice}
         </div>
       )}
     </div>
   )
 }
+
 export default App

@@ -13,10 +13,10 @@ export function AdminDashboard({ products, onCreate, onUpdate, onNotify }: Props
     <main className="admin-page">
       <header className="admin-page-header">
         <a href="/" className="wordmark">
-          morrow<span>.</span>
+          aangan<span>.</span>
         </a>
         <a href="/" className="back-to-shop">
-          ← Back to shop
+          â† Back to shop
         </a>
       </header>
       <section className="admin-panel">

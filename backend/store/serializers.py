@@ -35,7 +35,9 @@ class SignupSerializer(serializers.Serializer):
 
 class ProductSerializer(serializers.ModelSerializer):
     productCode = serializers.CharField(source='product_code', read_only=True)
-    image = serializers.URLField(source='image_url', required=False, allow_blank=True)
+    image = serializers.SerializerMethodField()
+    imageUrl = serializers.URLField(source='image_url', required=False, allow_blank=True, write_only=True)
+    imageFile = serializers.ImageField(source='image_file', required=False, allow_null=True, write_only=True)
     detailsVerified = serializers.BooleanField(source='details_verified', required=False)
     craftDetails = serializers.CharField(source='craft_details', required=False, allow_blank=True)
     blousePiece = serializers.CharField(source='blouse_piece', required=False, allow_blank=True)
@@ -44,7 +46,7 @@ class ProductSerializer(serializers.ModelSerializer):
         model = Product
         fields = (
             'id', 'productCode', 'name', 'category', 'description', 'price', 'stock',
-            'image', 'badge', 'color', 'motif', 'border', 'fabric', 'origin',
+            'image', 'imageUrl', 'imageFile', 'badge', 'color', 'motif', 'border', 'fabric', 'origin',
             'craftDetails', 'blousePiece', 'detailsVerified', 'is_active',
         )
         read_only_fields = ('id', 'productCode')
@@ -55,8 +57,20 @@ class ProductSerializer(serializers.ModelSerializer):
             'stock': {'min_value': 0},
         }
 
+    def get_image(self, obj):
+        if obj.image_file:
+            return self.context['request'].build_absolute_uri(obj.image_file.url)
+        return obj.image_url
+
+    def validate_imageFile(self, value):
+        if value and value.size > 8 * 1024 * 1024:
+            raise serializers.ValidationError('Choose an image smaller than 8 MB.')
+        return value
+
 class CollectionSerializer(serializers.ModelSerializer):
-    coverImageUrl = serializers.URLField(source='cover_image_url', required=False, allow_blank=True)
+    coverImageUrl = serializers.SerializerMethodField()
+    coverImageLink = serializers.URLField(source='cover_image_url', required=False, allow_blank=True, write_only=True)
+    coverImageFile = serializers.ImageField(source='cover_image_file', required=False, allow_null=True, write_only=True)
     productIds = serializers.PrimaryKeyRelatedField(
         source='products', queryset=Product.objects.all(), many=True, required=False, write_only=True,
     )
@@ -65,11 +79,21 @@ class CollectionSerializer(serializers.ModelSerializer):
     class Meta:
         model = Collection
         fields = (
-            'id', 'name', 'slug', 'description', 'coverImageUrl', 'products', 'productIds',
+            'id', 'name', 'slug', 'description', 'coverImageUrl', 'coverImageLink', 'coverImageFile', 'products', 'productIds',
             'is_active', 'display_order',
         )
         read_only_fields = ('id',)
         extra_kwargs = {'slug': {'required': False, 'allow_blank': True}}
+
+    def get_coverImageUrl(self, obj):
+        if obj.cover_image_file:
+            return self.context['request'].build_absolute_uri(obj.cover_image_file.url)
+        return obj.cover_image_url
+
+    def validate_coverImageFile(self, value):
+        if value and value.size > 8 * 1024 * 1024:
+            raise serializers.ValidationError('Choose an image smaller than 8 MB.')
+        return value
 
     def create(self, validated_data):
         validated_data.setdefault('slug', slugify(validated_data['name']))

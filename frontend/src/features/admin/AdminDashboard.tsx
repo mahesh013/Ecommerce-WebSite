@@ -7,8 +7,8 @@ type Store = {
   products: Product[]
   collections: Collection[]
   offers: Offer[]
-  createProduct: (p: Omit<Product, 'id'>) => Promise<void>
-  updateProduct: (id: number, p: Partial<Product>) => Promise<void>
+  createProduct: (p: Omit<Product, 'id'> & { imageFile?: File }) => Promise<void>
+  updateProduct: (id: number, p: Partial<Product> & { imageFile?: File }) => Promise<void>
   deleteProduct: (id: number) => Promise<void>
   saveCollection: (c: Partial<Collection> & Pick<Collection, 'name'>) => Promise<void>
   deleteCollection: (id: number) => Promise<void>
@@ -26,6 +26,13 @@ const field = (label: string, name: string, type = 'text', required = false) => 
   <label className="store-field">
     {label}
     <input name={name} type={type} required={required} />
+  </label>
+)
+const imageField = (label: string, name: string) => (
+  <label className="store-field">
+    {label}
+    <input name={name} type="file" accept="image/*" />
+    <small>Image files up to 8 MB</small>
   </label>
 )
 function formValues(form: HTMLFormElement) {
@@ -105,6 +112,10 @@ export function AdminDashboard(props: Props) {
                       price: Number(d.price),
                       stock: Number(d.stock),
                       image: String(d.image || ''),
+                      imageFile:
+                        d.imageFile instanceof File && d.imageFile.size > 0
+                          ? d.imageFile
+                          : undefined,
                       description: String(d.description || ''),
                       badge: String(d.badge || ''),
                       color: String(d.color || ''),
@@ -125,6 +136,7 @@ export function AdminDashboard(props: Props) {
               {field('Price (INR)', 'price', 'number', true)}
               {field('Stock', 'stock', 'number', true)}
               {field('Image URL', 'image', 'url')}
+              {imageField('Or upload a product image', 'imageFile')}
               {field('Badge / offer label', 'badge')}
               {field('Colour', 'color')}
               {field('Motif', 'motif')}
@@ -162,6 +174,30 @@ export function AdminDashboard(props: Props) {
                   >
                     Edit
                   </button>
+                  <label
+                    className="store-image-replace"
+                    title="Upload a replacement image"
+                  >
+                    Replace image
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={(event) => {
+                        const file = event.currentTarget.files?.[0]
+                        if (file)
+                          void updateProduct(p.id, { imageFile: file })
+                            .then(() => onNotify('Product image updated.'))
+                            .catch((error) =>
+                              onNotify(
+                                error instanceof Error
+                                  ? error.message
+                                  : 'Could not update image.',
+                              ),
+                            )
+                        event.currentTarget.value = ''
+                      }}
+                    />
+                  </label>
                   <button
                     onClick={() => {
                       if (confirm(`Remove ${p.name} from the shop?`))
@@ -189,6 +225,10 @@ export function AdminDashboard(props: Props) {
                       name: String(d.name),
                       description: String(d.description || ''),
                       coverImageUrl: String(d.coverImageUrl || ''),
+                      coverImageFile:
+                        d.coverImageFile instanceof File && d.coverImageFile.size > 0
+                          ? d.coverImageFile
+                          : undefined,
                       productIds: String(d.productIds || '')
                         .split(',')
                         .map(Number)
@@ -203,6 +243,7 @@ export function AdminDashboard(props: Props) {
               <h2>Create a collection</h2>
               {field('Collection name', 'name', 'text', true)}
               {field('Cover image URL', 'coverImageUrl', 'url')}
+              {imageField('Or upload a collection cover', 'coverImageFile')}
               <label className="store-field">
                 Description
                 <textarea name="description" />
@@ -217,6 +258,7 @@ export function AdminDashboard(props: Props) {
               <h2>Collections ({collections.length})</h2>
               {collections.map((c) => (
                 <article className="store-row" key={c.id}>
+                  {c.coverImageUrl && <img src={c.coverImageUrl} alt="" />}
                   <div>
                     <strong>{c.name}</strong>
                     <small>
@@ -249,6 +291,30 @@ export function AdminDashboard(props: Props) {
                   >
                     Edit
                   </button>
+                  <label
+                    className="store-image-replace"
+                    title="Upload a replacement cover image"
+                  >
+                    Replace image
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={(event) => {
+                        const file = event.currentTarget.files?.[0]
+                        if (file)
+                          void saveCollection({ ...c, coverImageFile: file })
+                            .then(() => onNotify('Collection image updated.'))
+                            .catch((error) =>
+                              onNotify(
+                                error instanceof Error
+                                  ? error.message
+                                  : 'Could not update image.',
+                              ),
+                            )
+                        event.currentTarget.value = ''
+                      }}
+                    />
+                  </label>
                   <button
                     onClick={() =>
                       void saveCollection({ ...c, is_active: !c.is_active })

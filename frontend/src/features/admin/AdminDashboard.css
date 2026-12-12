@@ -253,3 +253,4 @@
     min-width: 130px;
   }
 }
+.store-field input[type='file']{padding:8px;background:#faf9f6;font-size:11px}.store-field small{color:#8a8a81;font-size:10px}.store-image-replace{position:relative;overflow:hidden;display:inline-flex;align-items:center;border:1px solid #ddd;padding:8px 11px;background:#fff;color:#52685b;font-size:10px;cursor:pointer;white-space:nowrap}.store-image-replace input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.store-row>img{width:46px;height:54px;object-fit:cover}

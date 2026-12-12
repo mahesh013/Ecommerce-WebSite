@@ -13,6 +13,7 @@ export type Collection = {
   slug: string
   description: string
   coverImageUrl: string
+  coverImageFile?: File
   products: Product[]
   productIds?: number[]
   is_active: boolean

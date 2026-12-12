@@ -15,8 +15,16 @@ import type { Account } from '../services/api'
 import { json, request } from '../services/api'
 import './App.css'
 
+function currentRoutePath() {
+  const basePath = import.meta.env.BASE_URL.replace(/\/$/, '')
+  const pathname = window.location.pathname
+  return basePath && pathname.startsWith(basePath)
+    ? pathname.slice(basePath.length) || '/'
+    : pathname
+}
+
 function App() {
-  const [path, setPath] = useState(window.location.pathname)
+  const [path, setPath] = useState(currentRoutePath)
   const [query, setQuery] = useState('')
   const [selectionOpen, setSelectionOpen] = useState(false)
   const [notice, setNotice] = useState('')
@@ -25,7 +33,7 @@ function App() {
   const store = useStore()
   const selection = useCart(store.products)
   useEffect(() => {
-    const pop = () => setPath(location.pathname)
+    const pop = () => setPath(currentRoutePath())
     addEventListener('popstate', pop)
     void request<{ user: Account }>('/auth/me/')
       .then((result) => setAccount(result.user))
@@ -39,7 +47,8 @@ function App() {
     return () => clearTimeout(timer)
   }, [notice])
   function navigate(to: string) {
-    history.pushState({}, '', to)
+    const basePath = import.meta.env.BASE_URL.replace(/\/$/, '')
+    history.pushState({}, '', `${basePath}${to}`)
     setPath(to)
     scrollTo(0, 0)
   }

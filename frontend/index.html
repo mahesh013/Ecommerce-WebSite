@@ -4,6 +4,16 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#fffdf7" />
+    <script>
+      ;(() => {
+        const params = new URLSearchParams(window.location.search)
+        const route = params.get('__gh_route')
+        if (route === null) return
+        const query = params.get('__gh_search') || ''
+        const hash = params.get('__gh_hash') || ''
+        window.history.replaceState(null, '', `/Ecommerce-WebSite${route}${query}${hash}`)
+      })()
+    </script>
     <meta
       name="description"
       content="VAYRA celebrates the art and heritage of Yeola Paithani."

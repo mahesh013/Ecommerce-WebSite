@@ -1,75 +1,145 @@
-﻿.fashion-hero {
+﻿.vayra-hero {
   position: relative;
-  height: 365px;
+  height: min(590px, 48vw);
+  min-height: 390px;
   overflow: hidden;
-  background: #d9d4c7;
+  background: #493a31;
 }
-.fashion-hero > img {
+.vayra-hero > img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 38%;
+  object-position: center 35%;
 }
-.fashion-hero-shade {
+.vayra-hero-shade {
   position: absolute;
   inset: 0;
   background: linear-gradient(
     90deg,
-    rgb(31 36 29 / 65%),
-    rgb(31 36 29 / 20%) 58%,
-    transparent
+    rgb(39 31 27 / 72%),
+    rgb(49 39 32 / 39%) 47%,
+    transparent 82%
   );
 }
-.fashion-hero-copy {
+.vayra-hero-copy {
   position: absolute;
   top: 50%;
-  left: 10%;
+  left: 9%;
+  width: min(510px, 50%);
   transform: translateY(-50%);
-  color: #fff;
+  color: #fffdf7;
 }
-.fashion-hero-copy > span {
+.vayra-eyebrow {
+  color: #b49964;
   font-size: 9px;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.18em;
 }
-.fashion-hero-copy h1 {
-  margin: 17px 0 22px;
+.vayra-hero-copy .vayra-eyebrow {
+  color: #e6d6b0;
+}
+.vayra-hero-copy h1 {
+  margin: 19px 0 14px;
   font:
-    500 clamp(38px, 5vw, 64px)/1.08 'Playfair Display',
+    500 clamp(37px, 4.6vw, 65px)/1.08 'Playfair Display',
     serif;
   letter-spacing: -0.035em;
 }
-.fashion-hero-copy h1 em {
-  color: #e3c69f;
+.vayra-hero-copy h1 em {
+  color: #e2c88e;
   font-weight: 500;
 }
-.fashion-hero-copy a {
+.vayra-hero-copy p {
+  max-width: 370px;
+  margin: 0 0 24px;
+  color: #f2eadb;
+  font-size: 11px;
+  line-height: 1.8;
+}
+.vayra-hero-copy a {
   display: inline-flex;
   align-items: center;
-  gap: 30px;
-  padding: 13px 16px;
-  background: #fff;
-  color: #34463a;
-  font-size: 11px;
+  gap: 27px;
+  min-height: 42px;
+  padding: 0 15px;
+  background: #d6bc83;
+  color: #4e4032;
+  font-size: 10px;
   text-decoration: none;
 }
-.fashion-hero-copy a span {
-  font-size: 16px;
+.vayra-hero-copy a span {
+  font-size: 15px;
+}
+.hero-caption {
+  position: absolute;
+  right: 3%;
+  bottom: 22px;
+  color: #fffdf7;
+  font-size: 8px;
+  letter-spacing: 0.16em;
+}
+.heritage-note {
+  display: grid;
+  grid-template-columns: 1fr minmax(260px, 680px) 1fr;
+  align-items: center;
+  gap: 32px;
+  padding: 68px 9%;
+  background: #f2e9da;
+  text-align: center;
+}
+.heritage-rule {
+  height: 1px;
+  background: #d8c7a5;
+}
+.heritage-note h2 {
+  margin: 11px 0 10px;
+  color: #59483b;
+  font:
+    500 31px 'Playfair Display',
+    serif;
+}
+.heritage-note h2 em {
+  color: #a58754;
+  font-weight: 500;
+}
+.heritage-note p {
+  margin: 0;
+  color: #766b5d;
+  font-size: 11px;
+  line-height: 1.85;
 }
 @media (max-width: 650px) {
-  .fashion-hero {
-    height: 280px;
+  .vayra-hero {
+    height: 470px;
+    min-height: 0;
   }
-  .fashion-hero > img {
-    object-position: 58% center;
+  .vayra-hero > img {
+    object-position: 57% center;
   }
-  .fashion-hero-shade {
-    background: linear-gradient(90deg, rgb(31 36 29 / 65%), rgb(31 36 29 / 24%));
+  .vayra-hero-shade {
+    background: linear-gradient(90deg, rgb(39 31 27 / 70%), rgb(49 39 32 / 36%) 75%);
   }
-  .fashion-hero-copy {
+  .vayra-hero-copy {
     left: 7%;
+    width: 82%;
   }
-  .fashion-hero-copy h1 {
-    font-size: 38px;
+  .vayra-hero-copy h1 {
+    font-size: 41px;
+  }
+  .hero-caption {
+    right: 5%;
+    bottom: 13px;
+    font-size: 7px;
+  }
+  .heritage-note {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 44px 8%;
+  }
+  .heritage-rule {
+    width: 38px;
+    margin: auto;
   }
 }

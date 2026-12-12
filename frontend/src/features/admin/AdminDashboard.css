@@ -1,128 +1,128 @@
-﻿.admin-page {
+.admin-page {
   min-height: 100vh;
-  background: #f4f2ec;
+  background: #f7f3eb;
 }
 .admin-page-header {
-  height: 76px;
-  padding: 0 max(6%, calc((100% - 1120px) / 2));
   display: flex;
+  min-height: 73px;
   align-items: center;
   justify-content: space-between;
-  background: #faf9f6;
-  border-bottom: 1px solid #e7e4dc;
+  gap: 20px;
+  padding: 0 6%;
+  border-bottom: 1px solid #e8dfd1;
+  background: #fffdf7;
 }
-.admin-page-header .wordmark {
-  font-size: 30px;
+.admin-page-header > span {
+  color: #a08759;
+  font-size: 8px;
+  letter-spacing: 0.16em;
+}
+.admin-wordmark {
+  color: #59483b;
+  font:
+    600 23px 'Playfair Display',
+    serif;
+  letter-spacing: 0.13em;
+  text-decoration: none;
 }
 .back-to-shop {
-  font-size: 11px;
-  color: #52685b;
+  color: #715f49;
+  font-size: 10px;
   text-decoration: none;
 }
 .admin-panel {
-  width: min(1100px, calc(100% - 40px));
-  margin: 40px auto;
-  background: #faf9f6;
-  padding: 36px 42px 25px;
-  box-shadow: 0 8px 35px #2c34200b;
+  width: min(1160px, calc(100% - 36px));
+  margin: 34px auto;
+  padding: 36px 40px 25px;
+  border: 1px solid #e9dfcf;
+  background: #fffdf8;
+  box-shadow: 0 12px 34px rgb(62 47 30 / 5%);
 }
 .admin-title h1 {
+  margin: 9px 0 5px;
+  color: #59483b;
   font:
-    500 35px 'Playfair Display',
+    500 32px 'Playfair Display',
     serif;
-  color: #303b34;
-  margin: 10px 0 5px;
 }
-.admin-title p {
-  font-size: 11px;
-  color: #83867d;
-}
-.admin-title .eyebrow {
+.admin-kicker {
+  color: #a18652;
   font-size: 9px;
   letter-spacing: 0.16em;
-  color: #758176;
-  display: flex;
-  align-items: center;
-  gap: 9px;
 }
-.admin-title .eyebrow i {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #b98658;
+.admin-title p {
+  color: #81776a;
+  font-size: 10px;
 }
 .admin-stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 12px;
-  margin: 25px 0;
+  margin: 22px 0 25px;
 }
 .admin-stats > div {
-  background: #f0eee7;
-  padding: 13px 16px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
+  padding: 13px 16px;
+  background: #f2e9da;
 }
 .admin-stats span {
+  color: #8c7b61;
   font-size: 8px;
   letter-spacing: 0.12em;
-  color: #8d9086;
 }
 .admin-stats strong {
+  color: #59483b;
   font:
     500 23px 'Playfair Display',
     serif;
-  color: #435547;
 }
 .admin-columns {
   display: grid;
-  grid-template-columns: 0.88fr 1.12fr;
-  gap: 35px;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 34px;
 }
 .admin-footnote {
-  font-size: 9px;
-  color: #8a8d84;
-  border-top: 1px solid #e7e4dd;
+  margin-top: 19px;
   padding-top: 13px;
-  margin-top: 20px;
+  border-top: 1px solid #e8dfd1;
+  color: #847967;
+  font-size: 9px;
+  line-height: 1.6;
 }
-@media (max-width: 900px) {
+@media (max-width: 850px) {
   .admin-panel {
     padding: 28px;
   }
   .admin-columns {
-    gap: 20px;
+    grid-template-columns: 1fr;
+    gap: 23px;
   }
 }
-@media (max-width: 650px) {
+@media (max-width: 600px) {
   .admin-page-header {
     padding: 0 5%;
-    height: 66px;
+  }
+  .admin-page-header > span {
+    display: none;
   }
   .admin-panel {
     width: 100%;
     margin: 0;
-    padding: 26px 18px;
-    box-shadow: none;
+    padding: 25px 18px;
+    border: 0;
   }
   .admin-title h1 {
-    font-size: 28px;
+    font-size: 26px;
   }
   .admin-stats {
     gap: 7px;
   }
   .admin-stats > div {
-    padding: 11px 9px;
+    padding: 11px 8px;
   }
   .admin-stats span {
     font-size: 7px;
-  }
-  .admin-columns {
-    grid-template-columns: 1fr;
-  }
-  .product-form {
-    padding-bottom: 18px;
-    border-bottom: 1px solid #e4e1d9;
   }
 }

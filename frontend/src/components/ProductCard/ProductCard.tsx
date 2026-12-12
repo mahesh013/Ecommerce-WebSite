@@ -1,29 +1,40 @@
 ﻿import type { Product } from '../../types/shop'
 import { formatPrice } from '../../utils/formatPrice'
 import './ProductCard.css'
-type Props = { product: Product; onAdd: (product: Product) => void }
-export function ProductCard({ product, onAdd }: Props) {
+
+type Props = {
+  product: Product
+  onAdd: (product: Product) => void
+  onView: (product: Product) => void
+}
+
+export function ProductCard({ product, onAdd, onView }: Props) {
   return (
     <article className="product-card">
-      <div className="product-image-wrap">
+      <button className="product-image-button" onClick={() => onView(product)}>
         <img src={product.image} alt={product.name} loading="lazy" />
         {product.badge && <span className="product-badge">{product.badge}</span>}
-        <button
-          className="quick-add"
-          disabled={!product.stock}
-          onClick={() => onAdd(product)}
-        >
-          {product.stock ? 'Add to bag' : 'Sold out'} <span>＋</span>
-        </button>
-      </div>
+      </button>
       <div className="product-meta">
-        <div>
+        <div className="product-title-group">
           <span className="product-category">{product.category}</span>
           <h3>{product.name}</h3>
+          <span className="product-code">{product.productCode}</span>
         </div>
         <span className="product-price">{formatPrice(product.price)}</span>
       </div>
-      <p className="product-description">{product.description}</p>
+      <div className="product-card-actions">
+        <button className="view-details-button" onClick={() => onView(product)}>
+          View details
+        </button>
+        <button
+          className="select-product-button"
+          disabled={!product.stock}
+          onClick={() => onAdd(product)}
+        >
+          {product.stock ? 'Add to selection' : 'Unavailable'}
+        </button>
+      </div>
     </article>
   )
 }

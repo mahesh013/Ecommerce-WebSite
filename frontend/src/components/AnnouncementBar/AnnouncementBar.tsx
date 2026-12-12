@@ -1,9 +1,11 @@
 ﻿import './AnnouncementBar.css'
+
 export function AnnouncementBar() {
   return (
     <div className="announcement">
-      Thoughtful things, delivered across India <span>✳</span> Free shipping on orders
-      over ₹1,999
+      <span>VAYRA</span>
+      <i />
+      The Art of Indian Heritage
     </div>
   )
 }

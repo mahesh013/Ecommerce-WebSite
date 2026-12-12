@@ -1,6 +1,7 @@
 ﻿import type { CartItem, Product } from '../../types/shop'
 import { formatPrice } from '../../utils/formatPrice'
 import './CartDrawer.css'
+
 type Props = {
   open: boolean
   items: CartItem[]
@@ -8,8 +9,8 @@ type Props = {
   subtotal: number
   onClose: () => void
   onQuantity: (id: number, delta: number) => void
-  onNotify: (message: string) => void
 }
+
 export function CartDrawer({
   open,
   items,
@@ -17,80 +18,82 @@ export function CartDrawer({
   subtotal,
   onClose,
   onQuantity,
-  onNotify,
 }: Props) {
   if (!open) return null
+
   return (
     <div
-      className="overlay"
-      onMouseDown={(e) => {
-        if (e.target === e.currentTarget) onClose()
+      className="selection-backdrop"
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) onClose()
       }}
     >
-      <aside className="side-panel">
-        <div className="panel-heading">
+      <aside className="selection-panel" aria-label="Saved saree selection">
+        <div className="selection-heading">
           <div>
-            <span className="eyebrow">YOUR GOOD THINGS</span>
+            <span className="selection-kicker">VAYRA · PAITHANI COLLECTION</span>
             <h2>
-              Your bag <span>({items.reduce((s, i) => s + i.quantity, 0)})</span>
+              Your selection{' '}
+              <span>({items.reduce((sum, item) => sum + item.quantity, 0)})</span>
             </h2>
           </div>
-          <button className="close-button" onClick={onClose} aria-label="Close bag">
+          <button
+            className="selection-close"
+            onClick={onClose}
+            aria-label="Close selection"
+          >
             ×
           </button>
         </div>
+
         {items.length ? (
           <>
-            <div className="cart-lines">
+            <div className="selection-lines">
               {items.map((item) => {
-                const p = products.find((x) => x.id === item.productId)
-                return p ? (
-                  <div className="cart-line" key={p.id}>
-                    <img src={p.image} alt="" />
-                    <div className="cart-line-info">
-                      <span className="product-category">{p.category}</span>
-                      <h3>{p.name}</h3>
-                      <span>{formatPrice(p.price)}</span>
-                      <div className="quantity-control">
+                const product = products.find((entry) => entry.id === item.productId)
+                if (!product) return null
+                return (
+                  <div className="selection-line" key={product.id}>
+                    <img src={product.image} alt="" />
+                    <div className="selection-line-info">
+                      <span>{product.productCode}</span>
+                      <h3>{product.name}</h3>
+                      <strong>{formatPrice(product.price)}</strong>
+                      <div className="selection-quantity">
                         <button
-                          onClick={() => onQuantity(p.id, -1)}
+                          onClick={() => onQuantity(product.id, -1)}
                           aria-label="Remove one"
                         >
                           −
                         </button>
                         <span>{item.quantity}</span>
-                        <button onClick={() => onQuantity(p.id, 1)} aria-label="Add one">
+                        <button
+                          onClick={() => onQuantity(product.id, 1)}
+                          aria-label="Add one"
+                        >
                           ＋
                         </button>
                       </div>
                     </div>
-                    <strong>{formatPrice(p.price * item.quantity)}</strong>
+                    <b>{formatPrice(product.price * item.quantity)}</b>
                   </div>
-                ) : null
+                )
               })}
             </div>
-            <div className="cart-footer">
-              <div className="subtotal">
-                <span>Subtotal</span>
-                <strong>{formatPrice(subtotal)}</strong>
-              </div>
-              <p>Shipping across India is free on orders over ₹1,999.</p>
-              <button
-                className="button checkout-button"
-                onClick={() => onNotify('Checkout is coming soon.')}
-              >
-                Continue to checkout <span>→</span>
-              </button>
+            <div className="selection-total">
+              <span>Listed price total</span>
+              <strong>{formatPrice(subtotal)}</strong>
             </div>
+            <p className="selection-note">
+              This is a saved selection only. Orders and payments are not available here.
+            </p>
           </>
         ) : (
-          <div className="empty-cart">
-            <span>♡</span>
-            <h3>Your bag is taking a breather.</h3>
-            <p>Find something lovely to bring home.</p>
-            <button className="button" onClick={onClose}>
-              Explore the shop
-            </button>
+          <div className="selection-empty">
+            <span>❋</span>
+            <h3>Your selection is waiting.</h3>
+            <p>Save a Paithani saree here while you explore the collection.</p>
+            <button onClick={onClose}>Continue exploring</button>
           </div>
         )}
       </aside>

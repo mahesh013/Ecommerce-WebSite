@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { AnnouncementBar } from '../components/AnnouncementBar/AnnouncementBar'
 import { CartDrawer } from '../components/CartDrawer/CartDrawer'
 import { SiteFooter } from '../components/SiteFooter/SiteFooter'
@@ -13,10 +13,10 @@ import './App.css'
 function App() {
   const [path, setPath] = useState(window.location.pathname)
   const [query, setQuery] = useState('')
-  const [cartOpen, setCartOpen] = useState(false)
+  const [selectionOpen, setSelectionOpen] = useState(false)
   const [notice, setNotice] = useState('')
   const { products, addProduct, updateProduct } = useProducts()
-  const cart = useCart(products)
+  const selection = useCart(products)
 
   useEffect(() => {
     const onPop = () => setPath(window.location.pathname)
@@ -36,8 +36,12 @@ function App() {
     window.scrollTo(0, 0)
   }
 
-  function addToCart(product: Product) {
-    setNotice(cart.add(product) ? 'Added to your bag' : 'This item is sold out.')
+  function addToSelection(product: Product) {
+    setNotice(
+      selection.add(product)
+        ? 'Added to your selection'
+        : 'This saree is currently unavailable.',
+    )
   }
 
   const isAdmin = path.startsWith('/admin')
@@ -48,11 +52,11 @@ function App() {
         <>
           <AnnouncementBar />
           <SiteHeader
-            count={cart.count}
+            count={selection.count}
             query={query}
             onSearch={setQuery}
             onNavigate={navigate}
-            onOpenCart={() => setCartOpen(true)}
+            onOpenCart={() => setSelectionOpen(true)}
           />
         </>
       )}
@@ -67,20 +71,19 @@ function App() {
       ) : (
         <>
           <main id="top">
-            <ShopPage products={products} query={query} onAdd={addToCart} />
+            <ShopPage products={products} query={query} onAdd={addToSelection} />
           </main>
           <SiteFooter onNavigate={navigate} />
         </>
       )}
 
       <CartDrawer
-        open={cartOpen}
-        items={cart.items}
+        open={selectionOpen}
+        items={selection.items}
         products={products}
-        subtotal={cart.subtotal}
-        onClose={() => setCartOpen(false)}
-        onQuantity={cart.changeQuantity}
-        onNotify={setNotice}
+        subtotal={selection.subtotal}
+        onClose={() => setSelectionOpen(false)}
+        onQuantity={selection.changeQuantity}
       />
 
       {notice && (

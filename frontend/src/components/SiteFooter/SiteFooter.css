@@ -1,24 +1,30 @@
 ﻿.site-footer {
-  min-height: 76px;
-  padding: 12px 7%;
   display: flex;
+  min-height: 74px;
   align-items: center;
   justify-content: space-between;
-  gap: 18px;
-  background: #f7f6f1;
+  gap: 16px;
+  padding: 12px 7%;
+  border-top: 1px solid #e8dfd1;
+  background: #fffdf7;
 }
-.site-footer .wordmark {
-  font-size: 27px;
+.footer-wordmark {
+  color: #59483b;
+  font:
+    600 19px 'Playfair Display',
+    serif;
+  letter-spacing: 0.12em;
+  text-decoration: none;
 }
-.site-footer > span {
-  color: #777d75;
-  font-size: 10px;
+.site-footer span {
+  color: #857967;
+  font-size: 9px;
 }
 @media (max-width: 650px) {
   .site-footer {
     padding: 12px 5%;
   }
-  .site-footer > span:nth-child(2) {
+  .site-footer span:nth-child(2) {
     display: none;
   }
 }

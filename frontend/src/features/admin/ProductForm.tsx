@@ -1,53 +1,62 @@
-import type { Product } from '../../types/shop'
+﻿import type { Product } from '../../types/shop'
 import './ProductForm.css'
+
 type Props = {
   onCreate: (product: Omit<Product, 'id'>) => void
   onNotify: (message: string) => void
 }
+
 export function ProductForm({ onCreate, onNotify }: Props) {
-  function submit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault()
-    const data = new FormData(e.currentTarget)
+  function submit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const form = new FormData(event.currentTarget)
     onCreate({
-      name: String(data.get('name')).trim(),
-      category: String(data.get('category')),
-      price: Number(data.get('price')),
-      stock: Number(data.get('stock')),
+      name: String(form.get('name')).trim(),
+      category: String(form.get('category')),
+      price: Number(form.get('price')),
+      stock: Number(form.get('stock')),
       image:
-        String(data.get('image')) ||
-        'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=900&q=85',
-      description:
-        String(data.get('description')) || 'Thoughtfully made for the everyday.',
+        String(form.get('image')) ||
+        'https://vidhatepaithani.com/cdn/shop/files/9F46A917-B4DC-4456-A7B6-0EFD0759FE59.jpg?width=900',
+      description: String(form.get('description')),
+      color: String(form.get('color')),
+      motif: String(form.get('motif')),
+      border: String(form.get('border')),
+      fabric: String(form.get('fabric')) || 'To be confirmed',
+      origin: String(form.get('origin')) || 'To be confirmed',
+      craftDetails: String(form.get('craftDetails')) || 'To be confirmed',
+      blousePiece: String(form.get('blousePiece')) || 'To be confirmed',
+      verified: form.get('verified') === 'on',
     })
-    e.currentTarget.reset()
-    onNotify('Product added to your store')
+    event.currentTarget.reset()
+    onNotify('Saree added to the catalogue')
   }
+
   return (
     <form className="product-form" onSubmit={submit}>
       <div className="admin-subhead">
-        <h3>Add something good</h3>
-        <span>NEW PRODUCT</span>
+        <h3>Add a Paithani saree</h3>
+        <span>NEW LISTING</span>
       </div>
       <label>
-        Product name
+        Saree name
         <input
           name="name"
           required
-          maxLength={80}
-          placeholder="e.g. Everyday linen apron"
+          maxLength={90}
+          placeholder="e.g. Mor Pankh Paithani"
         />
       </label>
       <div className="form-row">
         <label>
-          Category
+          Collection
           <select name="category">
-            <option>Kurtas & Sets</option>
-            <option>Dresses</option>
-            <option>Sarees</option>
-            <option>Shirts</option>
-            <option>Jeans</option>
-            <option>Men</option>
-            <option>Bottomwear</option>
+            <option>Traditional Paithani</option>
+            <option>Peacock Motif</option>
+            <option>Muniya Border</option>
+            <option>Wedding &amp; Festive</option>
+            <option>Premium Paithani</option>
+            <option>Budget-Friendly</option>
           </select>
         </label>
         <label>
@@ -61,20 +70,58 @@ export function ProductForm({ onCreate, onNotify }: Props) {
           <input name="stock" required type="number" min="0" step="1" placeholder="0" />
         </label>
         <label>
-          Image URL <span className="optional-label">(optional)</span>
+          Image URL
           <input name="image" type="url" placeholder="https://..." />
         </label>
       </div>
       <label>
-        Description <span className="optional-label">(optional)</span>
+        Short description
         <textarea
           name="description"
           rows={2}
-          placeholder="A few words about this lovely thing..."
+          required
+          placeholder="Describe the colours and design."
         />
       </label>
-      <button className="button add-product-button" type="submit">
-        Add to your shop <span>ï¼‹</span>
+      <div className="form-row">
+        <label>
+          Colour
+          <input name="color" placeholder="e.g. Emerald green" />
+        </label>
+        <label>
+          Motif
+          <input name="motif" placeholder="e.g. Peacock" />
+        </label>
+      </div>
+      <div className="form-row">
+        <label>
+          Border
+          <input name="border" placeholder="e.g. Muniya border" />
+        </label>
+        <label>
+          Fabric / silk detail
+          <input name="fabric" placeholder="Enter verified details" />
+        </label>
+      </div>
+      <div className="form-row">
+        <label>
+          Place of origin
+          <input name="origin" placeholder="Enter verified origin" />
+        </label>
+        <label>
+          Blouse piece
+          <input name="blousePiece" placeholder="Length and details" />
+        </label>
+      </div>
+      <label>
+        Weaving / zari details
+        <input name="craftDetails" placeholder="Enter verified details" />
+      </label>
+      <label className="verified-field">
+        <input name="verified" type="checkbox" />I verified these product details
+      </label>
+      <button className="admin-submit-button" type="submit">
+        Add saree to catalogue
       </button>
     </form>
   )

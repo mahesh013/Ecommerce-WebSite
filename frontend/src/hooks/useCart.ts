@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { CartItem, Product } from '../types/shop'
-const KEY = 'aangan-clothing-cart-v2'
+const KEY = 'vayra-paithani-selection-v1'
 function readCart(): CartItem[] {
   try {
     const saved = localStorage.getItem(KEY)

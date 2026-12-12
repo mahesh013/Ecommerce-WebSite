@@ -19,8 +19,14 @@ export function SiteHeader({ count, query, onSearch, onNavigate, onOpenCart }: P
           onNavigate('/')
         }}
       >
-        aangan<span>.</span>
+        VAYRA<span>✳</span>
+        <small>The Art of Indian Heritage</small>
       </a>
+
+      <nav className="header-nav" aria-label="Main navigation">
+        <a href="#shop">Paithani sarees</a>
+        <a href="#heritage">The heritage</a>
+      </nav>
 
       <label className="header-search">
         <span aria-hidden="true">⌕</span>
@@ -28,8 +34,8 @@ export function SiteHeader({ count, query, onSearch, onNavigate, onOpenCart }: P
           type="search"
           value={query}
           onChange={(event) => onSearch(event.target.value)}
-          placeholder="Search kurtas, shirts, jeans..."
-          aria-label="Search clothing"
+          placeholder="Search colours, motifs, collections"
+          aria-label="Search Paithani sarees"
         />
       </label>
 
@@ -45,7 +51,7 @@ export function SiteHeader({ count, query, onSearch, onNavigate, onOpenCart }: P
           Admin
         </a>
         <button className="bag-button" onClick={onOpenCart}>
-          Bag <span className="bag-count">{count}</span>
+          Selection <span className="bag-count">{count}</span>
         </button>
       </div>
     </header>

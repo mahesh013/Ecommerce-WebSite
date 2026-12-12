@@ -1,55 +1,58 @@
 ﻿.inventory-scroll {
-  max-height: 345px;
+  max-height: 550px;
   overflow: auto;
 }
 .inventory-item {
-  min-height: 60px;
   display: flex;
+  min-height: 65px;
   align-items: center;
   gap: 10px;
-  border-bottom: 1px solid #eeece6;
+  border-bottom: 1px solid #eee8dd;
 }
 .inventory-item > img {
-  width: 40px;
-  height: 44px;
+  width: 43px;
+  height: 48px;
   object-fit: cover;
 }
 .inventory-name {
   display: flex;
+  min-width: 85px;
+  flex: 1;
   flex-direction: column;
   gap: 4px;
-  flex: 1;
-  min-width: 85px;
 }
 .inventory-name strong {
+  color: #59483b;
   font-size: 10px;
   font-weight: 500;
 }
 .inventory-name span,
 .inventory-numbers span {
-  font-size: 9px;
-  color: #898d83;
+  color: #8b8173;
+  font-size: 8px;
 }
 .inventory-numbers {
-  min-width: 68px;
   display: flex;
+  min-width: 72px;
   flex-direction: column;
   gap: 4px;
 }
 .inventory-numbers strong {
+  color: #59483b;
   font-size: 10px;
   font-weight: 500;
 }
 .inventory-numbers .stock-low {
-  color: #ba704e;
+  color: #a75f46;
 }
 .edit-button,
 .inventory-edit button {
-  background: none;
-  border: 1px solid #d9d8cf;
   padding: 6px 9px;
-  font-size: 9px;
+  border: 1px solid #decfae;
+  background: transparent;
+  color: #59483b;
   cursor: pointer;
+  font-size: 9px;
 }
 .inventory-edit {
   display: flex;
@@ -59,40 +62,22 @@
 .inventory-edit label {
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: 3px;
   margin: 0;
-  font-size: 9px;
-  color: #85877e;
+  color: #817260;
+  font-size: 8px;
 }
 .inventory-edit input {
   width: 51px;
-  border: 1px solid #deddd5;
   padding: 5px;
-  background: #fffefa;
+  border: 1px solid #e1d7c6;
+  background: #fffdf8;
+  color: #59483b;
   font-size: 9px;
-}
-.admin-subhead {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-bottom: 12px;
-  border-bottom: 1px solid #e5e2da;
-  margin-bottom: 13px;
-}
-.admin-subhead h3 {
-  font:
-    500 17px 'Playfair Display',
-    serif;
-  margin: 0;
-}
-.admin-subhead > span {
-  font-size: 8px;
-  letter-spacing: 0.12em;
-  color: #8d9086;
 }
 @media (max-width: 650px) {
   .inventory-scroll {
-    max-height: 250px;
+    max-height: 340px;
   }
   .inventory-item {
     gap: 7px;
@@ -104,6 +89,6 @@
     gap: 3px;
   }
   .inventory-edit input {
-    width: 42px;
+    width: 43px;
   }
 }

@@ -6,17 +6,17 @@ export function SiteFooter({ onNavigate }: Props) {
   return (
     <footer className="site-footer">
       <a
-        className="wordmark"
+        className="footer-wordmark"
         href="/"
         onClick={(event) => {
           event.preventDefault()
           onNavigate('/')
         }}
       >
-        aangan<span>.</span>
+        VAYRA
       </a>
-      <span>Indian clothing for everyday and celebration.</span>
-      <span>© 2026 Aangan</span>
+      <span>The Art of Indian Heritage</span>
+      <span>© 2026 VAYRA</span>
     </footer>
   )
 }

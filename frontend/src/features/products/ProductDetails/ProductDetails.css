@@ -1,0 +1,135 @@
+﻿.details-backdrop {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgb(52 42 32 / 58%);
+}
+.details-dialog {
+  position: relative;
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  width: min(920px, 100%);
+  max-height: min(760px, 92vh);
+  overflow: auto;
+  background: #fffdf7;
+  box-shadow: 0 24px 70px rgb(34 26 18 / 24%);
+}
+.details-close {
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+  right: 14px;
+  width: 37px;
+  height: 37px;
+  border: 1px solid #dfd3bb;
+  border-radius: 50%;
+  background: #fffdf7;
+  color: #59483b;
+  cursor: pointer;
+  font-size: 23px;
+}
+.details-image-wrap {
+  min-height: 570px;
+  background: #f2e9da;
+}
+.details-image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.details-content {
+  align-self: center;
+  padding: 45px 42px;
+}
+.details-kicker,
+.details-code {
+  display: block;
+  color: #957c52;
+  font-size: 9px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+.details-code {
+  margin-top: 8px;
+  color: #8b877f;
+  letter-spacing: 0.07em;
+}
+.details-content h2 {
+  margin: 14px 0 8px;
+  color: #59483b;
+  font:
+    500 34px/1.12 'Playfair Display',
+    serif;
+}
+.details-price {
+  color: #715b3c;
+  font-size: 16px;
+}
+.details-description {
+  margin: 17px 0 22px;
+  color: #706b63;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.details-grid {
+  border-top: 1px solid #e7dfd1;
+}
+.details-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 10px 0;
+  border-bottom: 1px solid #e7dfd1;
+  font-size: 10px;
+}
+.details-row span {
+  color: #81786b;
+}
+.details-row strong {
+  color: #59483b;
+  font-weight: 500;
+  text-align: right;
+}
+.verification-note {
+  margin: 15px 0;
+  color: #847963;
+  font-size: 9px;
+  line-height: 1.6;
+}
+.details-select-button {
+  width: 100%;
+  min-height: 43px;
+  border: 1px solid #cfb77f;
+  background: #d6bc83;
+  color: #473a2f;
+  cursor: pointer;
+  font-size: 11px;
+}
+.details-select-button:disabled {
+  background: #efede7;
+  border-color: #e2ddd1;
+  color: #89857e;
+  cursor: not-allowed;
+}
+@media (max-width: 680px) {
+  .details-backdrop {
+    padding: 12px;
+  }
+  .details-dialog {
+    display: block;
+    max-height: 94vh;
+  }
+  .details-image-wrap {
+    height: 38vh;
+    min-height: 230px;
+  }
+  .details-content {
+    padding: 25px 22px 24px;
+  }
+  .details-content h2 {
+    font-size: 27px;
+  }
+}

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { Account } from '../services/api'
 import { json, request } from '../services/api'
+import { AppButton, AppInput } from '../components/ui'
 import './AccountPage.css'
 type Props = { onLogin: (account: Account) => void }
 export function AdminLoginPage({ onLogin }: Props) {
@@ -30,18 +31,20 @@ export function AdminLoginPage({ onLogin }: Props) {
         <form className="account-form" onSubmit={submit}>
           <label>
             Admin username
-            <input name="username" autoComplete="username" required />
+            <AppInput name="username" autoComplete="username" required />
           </label>
           <label>
             Password
-            <input
+            <AppInput
               name="password"
               type="password"
               autoComplete="current-password"
               required
             />
           </label>
-          <button className="account-submit">Sign in to store</button>
+          <AppButton className="account-submit" type="submit">
+            Sign in to store
+          </AppButton>
         </form>
         {error && (
           <p className="account-message" role="alert">

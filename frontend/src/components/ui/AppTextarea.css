@@ -1,0 +1,9 @@
+.app-textarea {
+  font: inherit;
+  resize: vertical;
+}
+
+.app-textarea:focus-visible {
+  outline: 2px solid #9e7c45;
+  outline-offset: 2px;
+}

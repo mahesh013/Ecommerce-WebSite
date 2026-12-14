@@ -1,5 +1,7 @@
 ﻿import './BottomNav.css'
 
+import { AppButton } from './ui'
+
 type Props = {
   count: number
   onHome: () => void
@@ -28,25 +30,25 @@ function NavIcon({ name }: { name: IconName }) {
 export function BottomNav({ count, onHome, onSarees, onAccount, onCart }: Props) {
   return (
     <nav className="bottom-nav" aria-label="Quick navigation">
-      <button onClick={onHome}>
+      <AppButton onClick={onHome}>
         <NavIcon name="home" />
         <span>Home</span>
-      </button>
-      <button onClick={onSarees}>
+      </AppButton>
+      <AppButton onClick={onSarees}>
         <NavIcon name="grid" />
         <span>Sarees</span>
-      </button>
-      <button onClick={onAccount}>
+      </AppButton>
+      <AppButton onClick={onAccount}>
         <NavIcon name="person" />
         <span>Account</span>
-      </button>
-      <button onClick={onCart}>
+      </AppButton>
+      <AppButton onClick={onCart}>
         <span className="bottom-cart-icon">
           <NavIcon name="bag" />
           {count > 0 && <b>{count}</b>}
         </span>
         <span>Cart</span>
-      </button>
+      </AppButton>
     </nav>
   )
 }

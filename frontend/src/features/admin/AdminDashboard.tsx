@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { Product } from '../../types/shop'
 import type { Account, Collection, Offer } from '../../services/api'
+import { AppButton, AppInput, AppSelect, AppTextarea } from '../../components/ui'
 import './AdminDashboard.css'
 
 type Store = {
@@ -25,13 +26,13 @@ type Props = Store & {
 const field = (label: string, name: string, type = 'text', required = false) => (
   <label className="store-field">
     {label}
-    <input name={name} type={type} required={required} />
+    <AppInput name={name} type={type} required={required} />
   </label>
 )
 const imageField = (label: string, name: string) => (
   <label className="store-field">
     {label}
-    <input name={name} type="file" accept="image/*" />
+    <AppInput name={name} type="file" accept="image/*" />
     <small>Image files up to 8 MB</small>
   </label>
 )
@@ -78,7 +79,7 @@ export function AdminDashboard(props: Props) {
         <span>PRIVATE STORE MANAGEMENT</span>
         <div className="admin-user">
           {account.fullName}
-          <button onClick={onLogout}>Sign out</button>
+          <AppButton onClick={onLogout}>Sign out</AppButton>
         </div>
       </header>
       <section className="admin-panel">
@@ -89,13 +90,13 @@ export function AdminDashboard(props: Props) {
         </div>
         <nav className="store-tabs">
           {(['products', 'collections', 'offers'] as const).map((item) => (
-            <button
+            <AppButton
               className={tab === item ? 'active' : ''}
               key={item}
               onClick={() => setTab(item)}
             >
               {item[0].toUpperCase() + item.slice(1)}
-            </button>
+            </AppButton>
           ))}
         </nav>
         {tab === 'products' && (
@@ -142,9 +143,11 @@ export function AdminDashboard(props: Props) {
               {field('Motif', 'motif')}
               <label className="store-field">
                 Description
-                <textarea name="description" />
+                <AppTextarea name="description" />
               </label>
-              <button className="store-submit">Add product</button>
+              <AppButton className="store-submit" type="submit">
+                Add product
+              </AppButton>
             </form>
             <div className="store-list">
               <h2>Live products ({products.length})</h2>
@@ -158,7 +161,7 @@ export function AdminDashboard(props: Props) {
                       stock
                     </small>
                   </div>
-                  <button
+                  <AppButton
                     onClick={() => {
                       const price = prompt('Update price (INR)', String(p.price))
                       if (price === null) return
@@ -173,13 +176,13 @@ export function AdminDashboard(props: Props) {
                     }}
                   >
                     Edit
-                  </button>
+                  </AppButton>
                   <label
                     className="store-image-replace"
                     title="Upload a replacement image"
                   >
                     Replace image
-                    <input
+                    <AppInput
                       type="file"
                       accept="image/*"
                       onChange={(event) => {
@@ -198,7 +201,7 @@ export function AdminDashboard(props: Props) {
                       }}
                     />
                   </label>
-                  <button
+                  <AppButton
                     onClick={() => {
                       if (confirm(`Remove ${p.name} from the shop?`))
                         void deleteProduct(p.id)
@@ -207,7 +210,7 @@ export function AdminDashboard(props: Props) {
                     }}
                   >
                     Remove
-                  </button>
+                  </AppButton>
                 </article>
               ))}
             </div>
@@ -246,13 +249,15 @@ export function AdminDashboard(props: Props) {
               {imageField('Or upload a collection cover', 'coverImageFile')}
               <label className="store-field">
                 Description
-                <textarea name="description" />
+                <AppTextarea name="description" />
               </label>
               <label className="store-field">
                 Product IDs (comma separated)
-                <input name="productIds" placeholder="1, 2, 3" />
+                <AppInput name="productIds" placeholder="1, 2, 3" />
               </label>
-              <button className="store-submit">Add collection</button>
+              <AppButton className="store-submit" type="submit">
+                Add collection
+              </AppButton>
             </form>
             <div className="store-list">
               <h2>Collections ({collections.length})</h2>
@@ -265,7 +270,7 @@ export function AdminDashboard(props: Props) {
                       {c.products.length} products · {c.is_active ? 'Visible' : 'Hidden'}
                     </small>
                   </div>
-                  <button
+                  <AppButton
                     onClick={() => {
                       const name = prompt('Collection name', c.name)
                       if (name === null) return
@@ -290,13 +295,13 @@ export function AdminDashboard(props: Props) {
                     }}
                   >
                     Edit
-                  </button>
+                  </AppButton>
                   <label
                     className="store-image-replace"
                     title="Upload a replacement cover image"
                   >
                     Replace image
-                    <input
+                    <AppInput
                       type="file"
                       accept="image/*"
                       onChange={(event) => {
@@ -315,7 +320,7 @@ export function AdminDashboard(props: Props) {
                       }}
                     />
                   </label>
-                  <button
+                  <AppButton
                     onClick={() =>
                       void saveCollection({ ...c, is_active: !c.is_active })
                         .then(() => onNotify('Collection visibility updated.'))
@@ -323,8 +328,8 @@ export function AdminDashboard(props: Props) {
                     }
                   >
                     {c.is_active ? 'Hide' : 'Show'}
-                  </button>
-                  <button
+                  </AppButton>
+                  <AppButton
                     onClick={() => {
                       if (confirm(`Remove collection ${c.name}?`))
                         void deleteCollection(c.id)
@@ -333,7 +338,7 @@ export function AdminDashboard(props: Props) {
                     }}
                   >
                     Remove
-                  </button>
+                  </AppButton>
                 </article>
               ))}
             </div>
@@ -369,20 +374,22 @@ export function AdminDashboard(props: Props) {
               {field('Description', 'description')}
               <label className="store-field">
                 Offer type
-                <select name="discountType">
+                <AppSelect name="discountType">
                   <option value="percentage">Percentage</option>
                   <option value="fixed">Amount (INR)</option>
-                </select>
+                </AppSelect>
               </label>
               {field('Value', 'value', 'number', true)}
               <label className="store-field">
                 Collection IDs (comma separated, optional)
-                <input name="collectionIds" placeholder="1, 2" />
+                <AppInput name="collectionIds" placeholder="1, 2" />
               </label>
               <p className="store-hint">
                 Offers are informational only. Checkout and payment are not enabled.
               </p>
-              <button className="store-submit">Publish offer</button>
+              <AppButton className="store-submit" type="submit">
+                Publish offer
+              </AppButton>
             </form>
             <div className="store-list">
               <h2>Offers ({offers.length})</h2>
@@ -397,7 +404,7 @@ export function AdminDashboard(props: Props) {
                       · {o.is_active ? 'Active' : 'Paused'}
                     </small>
                   </div>
-                  <button
+                  <AppButton
                     onClick={() => {
                       const title = prompt('Offer title', o.title)
                       if (title === null) return
@@ -411,8 +418,8 @@ export function AdminDashboard(props: Props) {
                     }}
                   >
                     Edit
-                  </button>
-                  <button
+                  </AppButton>
+                  <AppButton
                     onClick={() =>
                       void saveOffer({ ...o, is_active: !o.is_active })
                         .then(() => onNotify('Offer status updated.'))
@@ -420,8 +427,8 @@ export function AdminDashboard(props: Props) {
                     }
                   >
                     {o.is_active ? 'Pause' : 'Activate'}
-                  </button>
-                  <button
+                  </AppButton>
+                  <AppButton
                     onClick={() => {
                       if (confirm(`Remove offer ${o.title}?`))
                         void deleteOffer(o.id)
@@ -430,7 +437,7 @@ export function AdminDashboard(props: Props) {
                     }}
                   >
                     Remove
-                  </button>
+                  </AppButton>
                 </article>
               ))}
             </div>

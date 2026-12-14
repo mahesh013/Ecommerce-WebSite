@@ -2,6 +2,8 @@
 import { formatPrice } from '../../utils/formatPrice'
 import './CartDrawer.css'
 
+import { AppButton } from '../ui'
+
 type Props = {
   open: boolean
   items: CartItem[]
@@ -37,13 +39,13 @@ export function CartDrawer({
               <span>({items.reduce((sum, item) => sum + item.quantity, 0)})</span>
             </h2>
           </div>
-          <button
+          <AppButton
             className="selection-close"
             onClick={onClose}
             aria-label="Close selection"
           >
             ×
-          </button>
+          </AppButton>
         </div>
 
         {items.length ? (
@@ -60,19 +62,19 @@ export function CartDrawer({
                       <h3>{product.name}</h3>
                       <strong>{formatPrice(product.price)}</strong>
                       <div className="selection-quantity">
-                        <button
+                        <AppButton
                           onClick={() => onQuantity(product.id, -1)}
                           aria-label="Remove one"
                         >
                           −
-                        </button>
+                        </AppButton>
                         <span>{item.quantity}</span>
-                        <button
+                        <AppButton
                           onClick={() => onQuantity(product.id, 1)}
                           aria-label="Add one"
                         >
                           ＋
-                        </button>
+                        </AppButton>
                       </div>
                     </div>
                     <b>{formatPrice(product.price * item.quantity)}</b>
@@ -93,7 +95,7 @@ export function CartDrawer({
             <span>❋</span>
             <h3>Your selection is waiting.</h3>
             <p>Save a Paithani saree here while you explore the collection.</p>
-            <button onClick={onClose}>Continue exploring</button>
+            <AppButton onClick={onClose}>Continue exploring</AppButton>
           </div>
         )}
       </aside>

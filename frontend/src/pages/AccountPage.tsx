@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { Account } from '../services/api'
 import { json, request } from '../services/api'
+import { AppButton, AppInput } from '../components/ui'
 import './AccountPage.css'
 
 type Props = {
@@ -64,9 +65,9 @@ export function AccountPage({ account, onAccount, onBack }: Props) {
   }
   return (
     <main className="account-page">
-      <button className="account-back" onClick={onBack}>
+      <AppButton className="account-back" onClick={onBack}>
         ← Back to VAYRA
-      </button>
+      </AppButton>
       <section className="account-card">
         <span className="account-kicker">VAYRA · YOUR ACCOUNT</span>
         {account ? (
@@ -76,21 +77,23 @@ export function AccountPage({ account, onAccount, onBack }: Props) {
             <form onSubmit={save} className="account-form">
               <label>
                 Name
-                <input name="fullName" defaultValue={account.fullName} required />
+                <AppInput name="fullName" defaultValue={account.fullName} required />
               </label>
               <label>
                 Email
-                <input value={account.email} disabled />
+                <AppInput value={account.email} disabled />
               </label>
               <label>
                 Phone
-                <input name="phone" defaultValue={account.phone} />
+                <AppInput name="phone" defaultValue={account.phone} />
               </label>
-              <button className="account-submit">Save profile</button>
+              <AppButton className="account-submit" type="submit">
+                Save profile
+              </AppButton>
             </form>
-            <button className="account-switch" onClick={logout}>
+            <AppButton className="account-switch" onClick={logout}>
               Sign out
-            </button>
+            </AppButton>
           </>
         ) : (
           <>
@@ -105,21 +108,21 @@ export function AccountPage({ account, onAccount, onBack }: Props) {
                 <>
                   <label>
                     Full name
-                    <input name="fullName" autoComplete="name" required />
+                    <AppInput name="fullName" autoComplete="name" required />
                   </label>
                   <label>
                     Phone number
-                    <input name="phone" autoComplete="tel" />
+                    <AppInput name="phone" autoComplete="tel" />
                   </label>
                 </>
               )}
               <label>
                 Email
-                <input name="email" type="email" autoComplete="email" required />
+                <AppInput name="email" type="email" autoComplete="email" required />
               </label>
               <label>
                 Password
-                <input
+                <AppInput
                   name="password"
                   type="password"
                   autoComplete={signup ? 'new-password' : 'current-password'}
@@ -127,11 +130,11 @@ export function AccountPage({ account, onAccount, onBack }: Props) {
                   required
                 />
               </label>
-              <button className="account-submit" disabled={busy}>
+              <AppButton className="account-submit" disabled={busy} type="submit">
                 {busy ? 'Please wait…' : signup ? 'Create profile' : 'Sign in'}
-              </button>
+              </AppButton>
             </form>
-            <button
+            <AppButton
               className="account-switch"
               onClick={() => {
                 setSignup(!signup)
@@ -141,7 +144,7 @@ export function AccountPage({ account, onAccount, onBack }: Props) {
               {signup
                 ? 'Already have a profile? Sign in'
                 : 'New to VAYRA? Create a profile'}
-            </button>
+            </AppButton>
           </>
         )}
         {message && (

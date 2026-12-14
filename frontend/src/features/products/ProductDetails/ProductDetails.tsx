@@ -2,6 +2,8 @@ import type { Product } from '../../../types/shop'
 import { formatPrice } from '../../../utils/formatPrice'
 import './ProductDetails.css'
 
+import { AppButton } from '../../../components/ui'
+
 type Props = {
   product: Product | null
   onClose: () => void
@@ -35,9 +37,9 @@ export function ProductDetails({ product, onClose, onAdd }: Props) {
         aria-modal="true"
         aria-labelledby="product-details-title"
       >
-        <button className="details-close" onClick={onClose} aria-label="Close details">
+        <AppButton className="details-close" onClick={onClose} aria-label="Close details">
           ×
-        </button>
+        </AppButton>
         <div className="details-image-wrap">
           <img src={product.image} alt={product.name} />
         </div>
@@ -60,13 +62,13 @@ export function ProductDetails({ product, onClose, onAdd }: Props) {
               ? 'Listing details have been reviewed by VAYRA.'
               : 'Fabric, handloom and Yeola-origin claims are pending verification.'}
           </p>
-          <button
+          <AppButton
             className="details-select-button"
             disabled={!product.stock}
             onClick={() => onAdd(product)}
           >
             {product.stock ? 'Add to selection' : 'Currently unavailable'}
-          </button>
+          </AppButton>
         </div>
       </section>
     </div>

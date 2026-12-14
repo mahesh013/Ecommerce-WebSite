@@ -1,5 +1,7 @@
 ﻿import './SiteHeader.css'
 
+import { AppButton, AppInput } from '../ui'
+
 type Props = {
   count: number
   query: string
@@ -38,7 +40,7 @@ export function SiteHeader({
 
       <label className="header-search">
         <span aria-hidden="true">⌕</span>
-        <input
+        <AppInput
           type="search"
           value={query}
           onChange={(event) => onSearch(event.target.value)}
@@ -48,12 +50,12 @@ export function SiteHeader({
       </label>
 
       <div className="header-actions">
-        <button className="header-account" onClick={onOpenAccount}>
+        <AppButton className="header-account" onClick={onOpenAccount}>
           Account
-        </button>
-        <button className="bag-button" onClick={onOpenCart}>
+        </AppButton>
+        <AppButton className="bag-button" onClick={onOpenCart}>
           Cart <span className="bag-count">{count}</span>
-        </button>
+        </AppButton>
       </div>
     </header>
   )

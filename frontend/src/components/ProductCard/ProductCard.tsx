@@ -2,6 +2,8 @@
 import { formatPrice } from '../../utils/formatPrice'
 import './ProductCard.css'
 
+import { AppButton } from '../ui'
+
 type Props = {
   product: Product
   onAdd: (product: Product) => void
@@ -11,10 +13,10 @@ type Props = {
 export function ProductCard({ product, onAdd, onView }: Props) {
   return (
     <article className="product-card">
-      <button className="product-image-button" onClick={() => onView(product)}>
+      <AppButton className="product-image-button" onClick={() => onView(product)}>
         <img src={product.image} alt={product.name} loading="lazy" />
         {product.badge && <span className="product-badge">{product.badge}</span>}
-      </button>
+      </AppButton>
       <div className="product-meta">
         <div className="product-title-group">
           <span className="product-category">{product.category}</span>
@@ -24,16 +26,16 @@ export function ProductCard({ product, onAdd, onView }: Props) {
         <span className="product-price">{formatPrice(product.price)}</span>
       </div>
       <div className="product-card-actions">
-        <button className="view-details-button" onClick={() => onView(product)}>
+        <AppButton className="view-details-button" onClick={() => onView(product)}>
           View details
-        </button>
-        <button
+        </AppButton>
+        <AppButton
           className="select-product-button"
           disabled={!product.stock}
           onClick={() => onAdd(product)}
         >
           {product.stock ? 'Add to selection' : 'Unavailable'}
-        </button>
+        </AppButton>
       </div>
     </article>
   )

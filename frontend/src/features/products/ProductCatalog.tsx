@@ -5,6 +5,8 @@ import { ProductCard } from '../../components/ProductCard/ProductCard'
 import { ProductDetails } from './ProductDetails/ProductDetails'
 import './ProductCatalog.css'
 
+import { AppButton, AppInput, AppSelect } from '../../components/ui'
+
 type Props = {
   products: Product[]
   query: string
@@ -88,25 +90,25 @@ export function ProductCatalog({ products, query, onAdd, collections = [] }: Pro
 
       <div className="category-tabs" aria-label="Filter sarees by collection">
         {categories.map((item) => (
-          <button
+          <AppButton
             key={item}
             className={category === item ? 'category-tab selected' : 'category-tab'}
             onClick={() => setCategory(item)}
           >
             {item}
-          </button>
+          </AppButton>
         ))}
       </div>
       {collections.length > 0 && (
         <div className="category-tabs" aria-label="Browse curated collections">
-          <button
+          <AppButton
             className={collectionId === null ? 'category-tab selected' : 'category-tab'}
             onClick={() => setCollectionId(null)}
           >
             All curated collections
-          </button>
+          </AppButton>
           {collections.map((item) => (
-            <button
+            <AppButton
               key={item.id}
               className={
                 collectionId === item.id ? 'category-tab selected' : 'category-tab'
@@ -114,7 +116,7 @@ export function ProductCatalog({ products, query, onAdd, collections = [] }: Pro
               onClick={() => setCollectionId(item.id)}
             >
               {item.name}
-            </button>
+            </AppButton>
           ))}
         </div>
       )}
@@ -123,17 +125,17 @@ export function ProductCatalog({ products, query, onAdd, collections = [] }: Pro
         <span className="result-count">{visibleProducts.length} sarees</span>
         <label>
           Colour
-          <select value={color} onChange={(event) => setColor(event.target.value)}>
+          <AppSelect value={color} onChange={(event) => setColor(event.target.value)}>
             <option>All colours</option>
             {colors.map((item) => (
               <option key={item}>{item}</option>
             ))}
-          </select>
+          </AppSelect>
         </label>
         <label className="price-filter">
           Max price
           <span>₹</span>
-          <input
+          <AppInput
             type="number"
             min="0"
             value={maxPrice}
@@ -143,7 +145,7 @@ export function ProductCatalog({ products, query, onAdd, collections = [] }: Pro
           />
         </label>
         <label className="availability-filter">
-          <input
+          <AppInput
             type="checkbox"
             checked={availability}
             onChange={(event) => setAvailability(event.target.checked)}
@@ -152,12 +154,12 @@ export function ProductCatalog({ products, query, onAdd, collections = [] }: Pro
         </label>
         <label className="sort-filter">
           Sort
-          <select value={sort} onChange={(event) => setSort(event.target.value)}>
+          <AppSelect value={sort} onChange={(event) => setSort(event.target.value)}>
             <option>Featured</option>
             <option>Price: low to high</option>
             <option>Price: high to low</option>
             <option>Name</option>
-          </select>
+          </AppSelect>
         </label>
       </div>
 

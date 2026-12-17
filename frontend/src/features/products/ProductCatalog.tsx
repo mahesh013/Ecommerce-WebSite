@@ -17,6 +17,13 @@ type Props = {
 const ALL_CATEGORIES = 'All sarees'
 const ALL_COLOURS = 'All colours'
 const FAVORITES_KEY = 'vayra-saved-products-v1'
+const CATEGORY_DESCRIPTIONS: Record<string, string> = {
+  'Peacock Motif': 'Signature mayur details inspired by the colours of the Deccan.',
+  'Traditional Paithani': 'Classic motifs and timeless colour pairings for celebrations.',
+  'Muniya Border': 'Delicate parrot borders that honour Paithani weaving heritage.',
+  'Wedding & Festive': 'Rich statement drapes for weddings and joyful occasions.',
+  'Premium Paithani': 'A considered edit of statement pieces for your heirloom wardrobe.',
+}
 
 function readFavoriteIds(): number[] {
   try {
@@ -61,6 +68,9 @@ export function ProductCatalog({
         name,
         count: categoryProducts.length,
         image: categoryProducts[0]?.image ?? '',
+        description:
+          CATEGORY_DESCRIPTIONS[name] ??
+          `Explore ${name.toLowerCase()} sarees from the RĀJVI collection.`,
       }
     })
   }, [products])
@@ -200,6 +210,7 @@ export function ProductCatalog({
               <small>
                 {item.count} {item.count === 1 ? 'design' : 'designs'}
               </small>
+              <span className="category-card-description">{item.description}</span>
             </span>
             <span className="category-card-arrow" aria-hidden="true">
               ↗

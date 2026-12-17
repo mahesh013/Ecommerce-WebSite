@@ -1,16 +1,26 @@
 ﻿import type { Product } from '../types/shop'
 import { ProductCatalog } from '../features/products/ProductCatalog'
 import type { Collection } from '../services/api'
+import type { Offer } from '../services/api'
 import './ShopPage.css'
 
 type Props = {
   products: Product[]
   query: string
+  onClearSearch: () => void
   onAdd: (product: Product) => void
   collections?: Collection[]
+  offers?: Offer[]
 }
 
-export function ShopPage({ products, query, onAdd, collections = [] }: Props) {
+export function ShopPage({
+  products,
+  query,
+  onClearSearch,
+  onAdd,
+  collections = [],
+  offers = [],
+}: Props) {
   return (
     <>
       <section className="vayra-hero">
@@ -20,40 +30,43 @@ export function ShopPage({ products, query, onAdd, collections = [] }: Props) {
         />
         <div className="vayra-hero-shade" />
         <div className="vayra-hero-copy">
-          <span className="vayra-eyebrow">VAYRA · THE ART OF INDIAN HERITAGE</span>
+          <span className="vayra-eyebrow">RĀJVI · YEOLA, INDIA</span>
           <h1>
-            Discover the Royal Heritage of <em>Yeola Paithani</em>
+            A little tradition.
+            <br />
+            <em>A lot of you.</em>
           </h1>
-          <p>A celebration of colour, motif and timeless Maharashtrian elegance.</p>
-          <a href="#shop">
-            Explore the collection <span>→</span>
+          <p>Paithani · Silk Sarees · Ethnic Elegance</p>
+          <a href="#categories">
+            Shop the collection <span>→</span>
           </a>
         </div>
-        <span className="hero-caption">PAITHANI · A LIVING TEXTILE HERITAGE</span>
+        <span className="hero-caption">WOVEN IN TRADITION, DESIGNED FOR THE WORLD</span>
       </section>
+
+      {offers.filter((offer) => offer.is_active).length > 0 && (
+        <section className="store-offer-strip" aria-label="Current offers">
+          {offers
+            .filter((offer) => offer.is_active)
+            .map((offer) => (
+              <span key={offer.id}>
+                <strong>{offer.title}</strong>
+                <span>
+                  {offer.description ||
+                    `${offer.discountType === 'percentage' ? `${offer.value}% off` : `INR ${offer.value} off`} on selected collections`}
+                </span>
+              </span>
+            ))}
+        </section>
+      )}
 
       <ProductCatalog
         products={products}
         query={query}
+        onClearSearch={onClearSearch}
         onAdd={onAdd}
         collections={collections}
       />
-
-      <section className="heritage-note" id="heritage">
-        <span className="heritage-rule" />
-        <div>
-          <span className="vayra-eyebrow">THE HERITAGE OF YEOLA</span>
-          <h2>
-            Woven with <em>meaning.</em>
-          </h2>
-          <p>
-            Paithani is celebrated for its vivid palette, intricate motifs and distinctive
-            borders. VAYRA honours that heritage while sharing clear, product-specific
-            details about fabric, origin and craft only when verified.
-          </p>
-        </div>
-        <span className="heritage-rule" />
-      </section>
     </>
   )
 }

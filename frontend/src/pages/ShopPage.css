@@ -1,145 +1,152 @@
-﻿.vayra-hero {
+.vayra-hero {
   position: relative;
-  height: min(590px, 48vw);
-  min-height: 390px;
+  height: clamp(430px, 43vw, 610px);
+  min-height: 430px;
   overflow: hidden;
-  background: #493a31;
+  background: #31231f;
 }
+
 .vayra-hero > img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 35%;
+  object-position: center 38%;
 }
+
 .vayra-hero-shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgb(39 31 27 / 72%),
-    rgb(49 39 32 / 39%) 47%,
-    transparent 82%
-  );
+  background:
+    linear-gradient(
+      90deg,
+      rgb(31 24 22 / 78%) 0%,
+      rgb(39 29 25 / 52%) 42%,
+      rgb(39 29 25 / 6%) 100%
+    ),
+    linear-gradient(0deg, rgb(31 24 22 / 24%), transparent 30%);
 }
+
 .vayra-hero-copy {
   position: absolute;
   top: 50%;
-  left: 9%;
-  width: min(510px, 50%);
+  left: clamp(24px, 9vw, 140px);
+  width: min(560px, 55%);
   transform: translateY(-50%);
   color: #fffdf7;
 }
+
 .vayra-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
   color: #b49964;
   font-size: 9px;
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.2em;
 }
+
 .vayra-hero-copy .vayra-eyebrow {
-  color: #e6d6b0;
+  color: #f0dba9;
 }
+
 .vayra-hero-copy h1 {
-  margin: 19px 0 14px;
+  margin: 20px 0 15px;
   font:
-    500 clamp(37px, 4.6vw, 65px)/1.08 'Playfair Display',
+    500 clamp(44px, 5.2vw, 74px)/1.01 'Playfair Display',
     serif;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.045em;
 }
+
 .vayra-hero-copy h1 em {
-  color: #e2c88e;
+  color: #e7cc8e;
   font-weight: 500;
 }
+
 .vayra-hero-copy p {
-  max-width: 370px;
-  margin: 0 0 24px;
+  max-width: 405px;
+  margin: 0 0 27px;
   color: #f2eadb;
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.8;
 }
+
 .vayra-hero-copy a {
   display: inline-flex;
   align-items: center;
-  gap: 27px;
-  min-height: 42px;
-  padding: 0 15px;
-  background: #d6bc83;
-  color: #4e4032;
-  font-size: 10px;
+  justify-content: space-between;
+  gap: 33px;
+  min-height: 47px;
+  padding: 0 18px;
+  border: 1px solid #e2cc9b;
+  border-radius: 2px;
+  background: #e2cc9b;
+  color: #403126;
+  font-size: 11px;
+  font-weight: 600;
   text-decoration: none;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
 }
+
+.vayra-hero-copy a:hover {
+  background: transparent;
+  color: #fffdf7;
+}
+
 .vayra-hero-copy a span {
-  font-size: 15px;
+  font-size: 17px;
 }
+
 .hero-caption {
   position: absolute;
-  right: 3%;
-  bottom: 22px;
+  right: clamp(18px, 4vw, 58px);
+  bottom: 24px;
   color: #fffdf7;
   font-size: 8px;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.18em;
 }
-.heritage-note {
-  display: grid;
-  grid-template-columns: 1fr minmax(260px, 680px) 1fr;
-  align-items: center;
-  gap: 32px;
-  padding: 68px 9%;
-  background: #f2e9da;
-  text-align: center;
-}
-.heritage-rule {
-  height: 1px;
-  background: #d8c7a5;
-}
-.heritage-note h2 {
-  margin: 11px 0 10px;
-  color: #59483b;
-  font:
-    500 31px 'Playfair Display',
-    serif;
-}
-.heritage-note h2 em {
-  color: #a58754;
-  font-weight: 500;
-}
-.heritage-note p {
-  margin: 0;
-  color: #766b5d;
-  font-size: 11px;
-  line-height: 1.85;
-}
-@media (max-width: 650px) {
+
+@media (max-width: 700px) {
   .vayra-hero {
-    height: 470px;
+    height: 500px;
     min-height: 0;
   }
+
   .vayra-hero > img {
-    object-position: 57% center;
+    object-position: 61% center;
   }
+
   .vayra-hero-shade {
-    background: linear-gradient(90deg, rgb(39 31 27 / 70%), rgb(49 39 32 / 36%) 75%);
+    background:
+      linear-gradient(
+        90deg,
+        rgb(31 24 22 / 75%),
+        rgb(39 29 25 / 43%) 64%,
+        rgb(39 29 25 / 10%)
+      ),
+      linear-gradient(0deg, rgb(31 24 22 / 23%), transparent 36%);
   }
+
   .vayra-hero-copy {
     left: 7%;
-    width: 82%;
+    width: 86%;
   }
+
   .vayra-hero-copy h1 {
-    font-size: 41px;
+    font-size: clamp(46px, 11vw, 62px);
   }
+
+  .vayra-hero-copy p {
+    max-width: 330px;
+    font-size: 12px;
+  }
+
   .hero-caption {
-    right: 5%;
-    bottom: 13px;
+    right: 6%;
+    bottom: 14px;
     font-size: 7px;
-  }
-  .heritage-note {
-    grid-template-columns: 1fr;
-    gap: 14px;
-    padding: 44px 8%;
-  }
-  .heritage-rule {
-    width: 38px;
-    margin: auto;
   }
 }

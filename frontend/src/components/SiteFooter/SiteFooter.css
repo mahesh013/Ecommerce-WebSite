@@ -5,11 +5,11 @@
   justify-content: space-between;
   gap: 16px;
   padding: 12px 7%;
-  border-top: 1px solid #e8dfd1;
-  background: #fffdf7;
+  border-top: 1px solid #ead7b5;
+  background: #fff5e6;
 }
 .footer-wordmark {
-  color: #59483b;
+  color: #a66b16;
   font:
     600 19px 'Playfair Display',
     serif;
@@ -17,7 +17,7 @@
   text-decoration: none;
 }
 .site-footer span {
-  color: #857967;
+  color: #402816;
   font-size: 9px;
 }
 @media (max-width: 650px) {

@@ -114,22 +114,11 @@ function App() {
             <ShopPage
               products={store.products}
               query={query}
+              onClearSearch={() => setQuery('')}
               onAdd={add}
               collections={store.collections}
+              offers={store.offers}
             />
-            {store.offers.filter((o) => o.is_active).length > 0 && (
-              <section className="store-offer-strip">
-                {store.offers
-                  .filter((o) => o.is_active)
-                  .map((o) => (
-                    <span key={o.id}>
-                      <strong>{o.title}</strong> ·{' '}
-                      {o.description ||
-                        `${o.discountType === 'percentage' ? `${o.value}% off` : `₹${o.value} off`} on selected collections`}
-                    </span>
-                  ))}
-              </section>
-            )}
           </main>
           <SiteFooter onNavigate={navigate} />
           <BottomNav

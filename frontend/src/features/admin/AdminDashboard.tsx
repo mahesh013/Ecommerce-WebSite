@@ -74,7 +74,7 @@ export function AdminDashboard(props: Props) {
     <main className="admin-page">
       <header className="admin-page-header">
         <a href="/" className="admin-wordmark">
-          VAYRA
+          RĀJVI
         </a>
         <span>PRIVATE STORE MANAGEMENT</span>
         <div className="admin-user">

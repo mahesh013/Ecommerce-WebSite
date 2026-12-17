@@ -8,14 +8,14 @@
   gap: 28px;
   min-height: 90px;
   padding: 0 6%;
-  border-bottom: 1px solid #eee6d8;
-  background: #fffdf7f5;
+  border-bottom: 1px solid #ead7b5;
+  background: #fff5e6f5;
   backdrop-filter: blur(10px);
 }
 .wordmark {
   display: block;
   width: fit-content;
-  color: #59483b;
+  color: #680d19;
   font:
     600 31px/1 'Playfair Display',
     serif;
@@ -24,7 +24,7 @@
 }
 .wordmark > span {
   padding-left: 4px;
-  color: #c3a66f;
+  color: #c58a24;
   font:
     12px 'DM Sans',
     sans-serif;
@@ -33,7 +33,7 @@
 .wordmark small {
   display: block;
   margin-top: 7px;
-  color: #8c7b61;
+  color: #a66b16;
   font:
     8px 'DM Sans',
     sans-serif;

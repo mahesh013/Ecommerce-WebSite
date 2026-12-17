@@ -13,10 +13,11 @@ export function SiteFooter({ onNavigate }: Props) {
           onNavigate('/')
         }}
       >
-        VAYRA
+        RĀJVI
       </a>
       <span>The Art of Indian Heritage</span>
-      <span>© 2026 VAYRA</span>
+      <span>Woven in Tradition, Designed for the World ♡</span>
+      <span>© 2026 RĀJVI</span>
     </footer>
   )
 }

@@ -33,7 +33,7 @@ export function CartDrawer({
       <aside className="selection-panel" aria-label="Saved saree selection">
         <div className="selection-heading">
           <div>
-            <span className="selection-kicker">VAYRA · PAITHANI COLLECTION</span>
+            <span className="selection-kicker">RĀJVI · PAITHANI COLLECTION</span>
             <h2>
               Your selection{' '}
               <span>({items.reduce((sum, item) => sum + item.quantity, 0)})</span>

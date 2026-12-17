@@ -59,7 +59,7 @@ export function ProductDetails({ product, onClose, onAdd }: Props) {
           </div>
           <p className="verification-note">
             {product.verified
-              ? 'Listing details have been reviewed by VAYRA.'
+              ? 'Listing details have been reviewed by RĀJVI.'
               : 'Fabric, handloom and Yeola-origin claims are pending verification.'}
           </p>
           <AppButton

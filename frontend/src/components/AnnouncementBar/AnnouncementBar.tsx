@@ -3,7 +3,7 @@
 export function AnnouncementBar() {
   return (
     <div className="announcement">
-      <span>VAYRA</span>
+      <span>RĀJVI</span>
       <i />
       The Art of Indian Heritage
     </div>

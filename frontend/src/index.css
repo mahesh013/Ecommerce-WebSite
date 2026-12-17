@@ -1,8 +1,8 @@
 ﻿@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap');
 :root {
   font-family: 'DM Sans', sans-serif;
-  color: #59483b;
-  background: #fffdf7;
+  color: #402816;
+  background: #fff5e6;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -43,6 +43,6 @@ textarea:focus-visible {
   outline-offset: 3px;
 }
 ::selection {
-  background: #eadcbf;
-  color: #493a31;
+  background: #ead7b5;
+  color: #402816;
 }

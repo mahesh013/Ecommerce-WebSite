@@ -8,15 +8,41 @@ type Props = {
   product: Product
   onAdd: (product: Product) => void
   onView: (product: Product) => void
+  isFavorite?: boolean
+  onToggleFavorite?: (product: Product) => void
 }
 
-export function ProductCard({ product, onAdd, onView }: Props) {
+export function ProductCard({
+  product,
+  onAdd,
+  onView,
+  isFavorite = false,
+  onToggleFavorite,
+}: Props) {
   return (
     <article className="product-card">
-      <AppButton className="product-image-button" onClick={() => onView(product)}>
-        <img src={product.image} alt={product.name} loading="lazy" />
-        {product.badge && <span className="product-badge">{product.badge}</span>}
-      </AppButton>
+      <div className="product-image-wrap">
+        <AppButton className="product-image-button" onClick={() => onView(product)}>
+          <img src={product.image} alt={product.name} loading="lazy" />
+          {product.badge && <span className="product-badge">{product.badge}</span>}
+        </AppButton>
+        {onToggleFavorite && (
+          <AppButton
+            className={`favorite-button${isFavorite ? ' is-favorite' : ''}`}
+            aria-label={
+              isFavorite
+                ? `Remove ${product.name} from saved items`
+                : `Save ${product.name}`
+            }
+            aria-pressed={isFavorite}
+            onClick={() => onToggleFavorite(product)}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.8 8.7c0 5.1-8.8 11-8.8 11s-8.8-5.9-8.8-11A4.7 4.7 0 0 1 12 6a4.7 4.7 0 0 1 8.8 2.7Z" />
+            </svg>
+          </AppButton>
+        )}
+      </div>
       <div className="product-meta">
         <div className="product-title-group">
           <span className="product-category">{product.category}</span>

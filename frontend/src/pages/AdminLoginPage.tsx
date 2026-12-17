@@ -23,7 +23,7 @@ export function AdminLoginPage({ onLogin }: Props) {
   return (
     <main className="account-page">
       <section className="account-card">
-        <span className="account-kicker">VAYRA · PRIVATE STORE ACCESS</span>
+        <span className="account-kicker">RĀJVI · PRIVATE STORE ACCESS</span>
         <h1>Store administrator</h1>
         <p className="account-intro">
           Sign in with the staff account created for this store.

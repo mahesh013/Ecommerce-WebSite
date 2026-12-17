@@ -29,13 +29,13 @@ export function SiteHeader({
           onNavigate('/')
         }}
       >
-        VAYRA<span>✳</span>
-        <small>The Art of Indian Heritage</small>
+        RĀJVI
+        <small>THE ART OF INDIAN HERITAGE</small>
       </a>
 
       <nav className="header-nav" aria-label="Main navigation">
-        <a href="#shop">Paithani sarees</a>
-        <a href="#heritage">The heritage</a>
+        <a href="#categories">Categories</a>
+        <a href="#shop">Shop all</a>
       </nav>
 
       <label className="header-search">
@@ -44,8 +44,8 @@ export function SiteHeader({
           type="search"
           value={query}
           onChange={(event) => onSearch(event.target.value)}
-          placeholder="Search colours, motifs, collections"
-          aria-label="Search Paithani sarees"
+          placeholder="Search sarees, colours and motifs"
+          aria-label="Search sarees, colours and motifs"
         />
       </label>
 

@@ -66,10 +66,10 @@ export function AccountPage({ account, onAccount, onBack }: Props) {
   return (
     <main className="account-page">
       <AppButton className="account-back" onClick={onBack}>
-        ← Back to VAYRA
+        ← Back to RĀJVI
       </AppButton>
       <section className="account-card">
-        <span className="account-kicker">VAYRA · YOUR ACCOUNT</span>
+        <span className="account-kicker">RĀJVI · YOUR ACCOUNT</span>
         {account ? (
           <>
             <h1>Hello, {account.fullName}</h1>
@@ -100,7 +100,7 @@ export function AccountPage({ account, onAccount, onBack }: Props) {
             <h1>{signup ? 'Create your profile' : 'Welcome back'}</h1>
             <p className="account-intro">
               {signup
-                ? 'Join VAYRA to keep your customer details together.'
+                ? 'Join RĀJVI to keep your customer details together.'
                 : 'Sign in to view and update your customer profile.'}
             </p>
             <form onSubmit={submit} className="account-form">
@@ -143,7 +143,7 @@ export function AccountPage({ account, onAccount, onBack }: Props) {
             >
               {signup
                 ? 'Already have a profile? Sign in'
-                : 'New to VAYRA? Create a profile'}
+                : 'New to RĀJVI? Create a profile'}
             </AppButton>
           </>
         )}

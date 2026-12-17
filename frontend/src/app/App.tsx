@@ -78,6 +78,7 @@ function App() {
           <SiteHeader
             count={selection.count}
             query={query}
+            products={store.products}
             onSearch={setQuery}
             onNavigate={navigate}
             onOpenAccount={() => navigate('/account')}

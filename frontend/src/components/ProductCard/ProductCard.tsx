@@ -20,7 +20,7 @@ export function ProductCard({
   onToggleFavorite,
 }: Props) {
   return (
-    <article className="product-card">
+    <article className="product-card" id={`product-card-${product.id}`}>
       <div className="product-image-wrap">
         <AppButton className="product-image-button" onClick={() => onView(product)}>
           <img src={product.image} alt={product.name} loading="lazy" />

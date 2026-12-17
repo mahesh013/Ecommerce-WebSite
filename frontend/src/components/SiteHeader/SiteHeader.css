@@ -62,6 +62,73 @@
   border-bottom: 1px solid #cdbb98;
   color: #957c52;
 }
+.search-area {
+  position: relative;
+  min-width: 0;
+}
+.search-suggestions {
+  position: absolute;
+  z-index: 25;
+  top: calc(100% + 8px);
+  right: 0;
+  left: 0;
+  overflow: hidden;
+  border: 1px solid #ead7b5;
+  border-radius: 8px;
+  background: #fffaf2;
+  box-shadow: 0 12px 30px rgb(64 40 22 / 18%);
+}
+.search-suggestion {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border: 0;
+  border-bottom: 1px solid #f0e6d5;
+  background: transparent;
+  color: #402816;
+  cursor: pointer;
+  text-align: left;
+}
+.search-suggestion:last-child {
+  border-bottom: 0;
+}
+.search-suggestion:hover,
+.search-suggestion:focus-visible {
+  background: #f6ead7;
+}
+.search-suggestion img {
+  width: 38px;
+  height: 46px;
+  flex: 0 0 38px;
+  border-radius: 3px;
+  object-fit: cover;
+}
+.search-suggestion > span:nth-child(2) {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+}
+.search-suggestion strong {
+  overflow: hidden;
+  font-size: 11px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.search-suggestion small {
+  overflow: hidden;
+  color: #80694d;
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.search-suggestion > span:last-child {
+  color: #a66b16;
+}
 .header-search > span {
   font-size: 22px;
   line-height: 1;
@@ -136,9 +203,11 @@
   .header-nav {
     display: none;
   }
-  .header-search {
+  .search-area {
     grid-column: 1 / -1;
     grid-row: 2;
+  }
+  .header-search {
     height: 34px;
   }
   .header-actions {

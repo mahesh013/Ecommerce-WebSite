@@ -25,6 +25,14 @@ const CATEGORY_DESCRIPTIONS: Record<string, string> = {
   'Premium Paithani': 'A considered edit of statement pieces for your heirloom wardrobe.',
 }
 
+function normalizeSearchText(value: string) {
+  return value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim()
+}
+
 function readFavoriteIds(): number[] {
   try {
     const saved = localStorage.getItem(FAVORITES_KEY)
@@ -59,6 +67,13 @@ export function ProductCatalog({
     }
   }, [favoriteIds])
 
+  useEffect(() => {
+    if (query.trim()) {
+      setCategory(ALL_CATEGORIES)
+      setCollectionId(null)
+    }
+  }, [query])
+
   const categories = useMemo(() => {
     return Array.from(
       new Set(products.map((product) => product.category).filter(Boolean)),
@@ -83,18 +98,22 @@ export function ProductCatalog({
     const activeCollection = collections.find((item) => item.id === collectionId)
     const filtered = products.filter((product) => {
       const matchesCategory = category === ALL_CATEGORIES || product.category === category
-      const searchableText = [
+      const searchableText = normalizeSearchText([
+        'saree sarees paithani',
         product.name,
+        product.productCode,
         product.category,
         product.color,
         product.motif,
         product.border,
+        product.fabric,
+        product.origin,
         product.description,
       ]
         .filter(Boolean)
-        .join(' ')
-        .toLowerCase()
-      const matchesQuery = searchableText.includes(query.trim().toLowerCase())
+        .join(' '))
+      const searchTerms = normalizeSearchText(query).split(/\s+/).filter(Boolean)
+      const matchesQuery = searchTerms.every((term) => searchableText.includes(term))
       const matchesColor = color === ALL_COLOURS || product.color === color
       const matchesAvailability = !availability || product.stock > 0
       const matchesPrice = !maxPrice || product.price <= Number(maxPrice)
@@ -262,7 +281,8 @@ export function ProductCatalog({
       <div className="filter-bar">
         <span className="result-count">
           <strong>{visibleProducts.length}</strong>{' '}
-          {visibleProducts.length === 1 ? 'style' : 'styles'}
+          {visibleProducts.length === 1 ? 'saree' : 'sarees'}
+          {query.trim() && <span> matching “{query.trim()}”</span>}
         </span>
         <label>
           Colour

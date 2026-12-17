@@ -55,6 +55,9 @@ class Collection(models.Model):
     def __str__(self):
         return self.name
 
+import uuid
+
+
 class Offer(models.Model):
     class DiscountType(models.TextChoices):
         PERCENTAGE = 'percentage', 'Percentage'
@@ -76,3 +79,52 @@ class Offer(models.Model):
 
     def __str__(self):
         return self.title
+
+
+class Order(models.Model):
+    class Status(models.TextChoices):
+        PENDING = 'pending', 'Pending payment'
+        PAID = 'paid', 'Paid'
+        PAYMENT_FAILED = 'payment_failed', 'Payment failed'
+
+    number = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name='store_orders',
+    )
+    customer_name = models.CharField(max_length=150)
+    email = models.EmailField()
+    phone = models.CharField(max_length=20)
+    address_line1 = models.CharField(max_length=200)
+    address_line2 = models.CharField(max_length=200, blank=True)
+    city = models.CharField(max_length=100)
+    state = models.CharField(max_length=100)
+    postal_code = models.CharField(max_length=10)
+    subtotal = models.DecimalField(max_digits=12, decimal_places=2)
+    total = models.DecimalField(max_digits=12, decimal_places=2)
+    status = models.CharField(max_length=20, choices=Status.choices, default=Status.PENDING)
+    razorpay_order_id = models.CharField(max_length=40, unique=True)
+    razorpay_payment_id = models.CharField(max_length=40, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return str(self.number)
+
+
+class OrderItem(models.Model):
+    order = models.ForeignKey(Order, on_delete=models.CASCADE, related_name='items')
+    product = models.ForeignKey(Product, null=True, on_delete=models.SET_NULL)
+    product_name = models.CharField(max_length=140)
+    product_code = models.CharField(max_length=24, blank=True)
+    unit_price = models.DecimalField(max_digits=12, decimal_places=2)
+    quantity = models.PositiveIntegerField()
+
+    def __str__(self):
+        return f'{self.product_name} × {self.quantity}'

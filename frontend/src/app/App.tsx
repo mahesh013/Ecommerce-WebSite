@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { AnnouncementBar } from '../components/AnnouncementBar/AnnouncementBar'
 import { BottomNav } from '../components/BottomNav'
 import { CartDrawer } from '../components/CartDrawer/CartDrawer'
+import { CheckoutPage } from '../pages/CheckoutPage'
 import { MiniCart } from '../components/MiniCart'
 import { SiteFooter } from '../components/SiteFooter/SiteFooter'
 import { SiteHeader } from '../components/SiteHeader/SiteHeader'
@@ -28,6 +29,7 @@ function App() {
   const [path, setPath] = useState(currentRoutePath)
   const [query, setQuery] = useState('')
   const [selectionOpen, setSelectionOpen] = useState(false)
+  const [checkoutOpen, setCheckoutOpen] = useState(false)
   const [notice, setNotice] = useState('')
   const [account, setAccount] = useState<Account | null>(null)
   const [authReady, setAuthReady] = useState(false)
@@ -72,7 +74,7 @@ function App() {
     <div
       className={adminRoute || accountRoute ? 'site-shell' : 'site-shell has-bottom-nav'}
     >
-      {!adminRoute && !accountRoute && (
+      {!adminRoute && !accountRoute && !checkoutOpen && (
         <>
           <AnnouncementBar />
           <SiteHeader
@@ -110,6 +112,22 @@ function App() {
             }}
           />
         )
+      ) : checkoutOpen ? (
+        <CheckoutPage
+          account={account}
+          items={selection.items}
+          products={store.products}
+          subtotal={selection.subtotal}
+          onBack={() => {
+            setCheckoutOpen(false)
+            setSelectionOpen(true)
+          }}
+          onComplete={(orderNumber) => {
+            selection.clear()
+            setCheckoutOpen(false)
+            setNotice(`Order ${orderNumber} confirmed. Thank you.`)
+          }}
+        />
       ) : (
         <>
           <main id="top">
@@ -132,19 +150,25 @@ function App() {
             onAccount={() => navigate('/account')}
             onCart={() => setSelectionOpen(true)}
           />
-          <MiniCart
-            count={selection.count}
-            subtotal={selection.subtotal}
-            onOpen={() => setSelectionOpen(true)}
-          />
+          {!selectionOpen && (
+            <MiniCart
+              count={selection.count}
+              subtotal={selection.subtotal}
+              onOpen={() => setSelectionOpen(true)}
+            />
+          )}
         </>
       )}
       <CartDrawer
-        open={selectionOpen}
+        open={selectionOpen && !checkoutOpen}
         items={selection.items}
         products={store.products}
         subtotal={selection.subtotal}
         onClose={() => setSelectionOpen(false)}
+        onCheckout={() => {
+          setSelectionOpen(false)
+          setCheckoutOpen(true)
+        }}
         onQuantity={selection.changeQuantity}
       />
       {notice && (

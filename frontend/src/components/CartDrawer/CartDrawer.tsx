@@ -10,6 +10,7 @@ type Props = {
   products: Product[]
   subtotal: number
   onClose: () => void
+  onCheckout: () => void
   onQuantity: (id: number, delta: number) => void
 }
 
@@ -19,6 +20,7 @@ export function CartDrawer({
   products,
   subtotal,
   onClose,
+  onCheckout,
   onQuantity,
 }: Props) {
   if (!open) return null
@@ -87,8 +89,11 @@ export function CartDrawer({
               <strong>{formatPrice(subtotal)}</strong>
             </div>
             <p className="selection-note">
-              Your cart is saved for this visit. Orders and payments are not available yet.
+              Secure payment is handled by Razorpay.
             </p>
+            <AppButton className="cart-checkout-button" onClick={onCheckout}>
+              Continue to checkout
+            </AppButton>
           </>
         ) : (
           <div className="selection-empty">

@@ -1,6 +1,6 @@
 ﻿.selection-backdrop {
   position: fixed;
-  z-index: 18;
+  z-index: 40;
   inset: 0;
   display: flex;
   justify-content: flex-end;
@@ -121,6 +121,17 @@
   color: #827865;
   font-size: 9px;
   line-height: 1.6;
+}
+.cart-checkout-button {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 16px;
+  border: 0;
+  background: #680d19;
+  color: #fff5e6;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
 }
 .selection-empty {
   margin: auto;

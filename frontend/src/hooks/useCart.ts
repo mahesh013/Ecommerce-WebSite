@@ -49,5 +49,8 @@ export function useCart(products: Product[]) {
         .filter((i) => i.quantity > 0),
     )
   }
-  return { items, count, subtotal, add, changeQuantity }
+  function clear() {
+    setItems([])
+  }
+  return { items, count, subtotal, add, changeQuantity, clear }
 }

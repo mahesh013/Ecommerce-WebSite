@@ -60,7 +60,7 @@ export function ProductCard({
           disabled={!product.stock}
           onClick={() => onAdd(product)}
         >
-          {product.stock ? 'Add to selection' : 'Unavailable'}
+          {product.stock ? 'Add to cart' : 'Unavailable'}
         </AppButton>
       </div>
     </article>

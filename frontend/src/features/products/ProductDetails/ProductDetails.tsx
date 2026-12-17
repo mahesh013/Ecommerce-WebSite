@@ -67,7 +67,7 @@ export function ProductDetails({ product, onClose, onAdd }: Props) {
             disabled={!product.stock}
             onClick={() => onAdd(product)}
           >
-            {product.stock ? 'Add to selection' : 'Currently unavailable'}
+            {product.stock ? 'Add to cart' : 'Currently unavailable'}
           </AppButton>
         </div>
       </section>

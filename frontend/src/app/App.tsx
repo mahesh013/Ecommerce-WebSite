@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { AnnouncementBar } from '../components/AnnouncementBar/AnnouncementBar'
 import { BottomNav } from '../components/BottomNav'
 import { CartDrawer } from '../components/CartDrawer/CartDrawer'
+import { MiniCart } from '../components/MiniCart'
 import { SiteFooter } from '../components/SiteFooter/SiteFooter'
 import { SiteHeader } from '../components/SiteHeader/SiteHeader'
 import { useCart } from '../hooks/useCart'
@@ -55,7 +56,7 @@ function App() {
   function add(product: Product) {
     setNotice(
       selection.add(product)
-        ? 'Added to your selection'
+        ? 'Added to your cart'
         : 'This item is currently unavailable.',
     )
   }
@@ -129,6 +130,11 @@ function App() {
             }
             onAccount={() => navigate('/account')}
             onCart={() => setSelectionOpen(true)}
+          />
+          <MiniCart
+            count={selection.count}
+            subtotal={selection.subtotal}
+            onOpen={() => setSelectionOpen(true)}
           />
         </>
       )}

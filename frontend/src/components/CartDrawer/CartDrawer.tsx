@@ -30,19 +30,19 @@ export function CartDrawer({
         if (event.target === event.currentTarget) onClose()
       }}
     >
-      <aside className="selection-panel" aria-label="Saved saree selection">
+      <aside className="selection-panel" aria-label="Shopping cart">
         <div className="selection-heading">
           <div>
             <span className="selection-kicker">RĀJVI · PAITHANI COLLECTION</span>
             <h2>
-              Your selection{' '}
+              Your cart{' '}
               <span>({items.reduce((sum, item) => sum + item.quantity, 0)})</span>
             </h2>
           </div>
           <AppButton
             className="selection-close"
             onClick={onClose}
-            aria-label="Close selection"
+            aria-label="Close cart"
           >
             ×
           </AppButton>
@@ -87,14 +87,14 @@ export function CartDrawer({
               <strong>{formatPrice(subtotal)}</strong>
             </div>
             <p className="selection-note">
-              This is a saved selection only. Orders and payments are not available here.
+              Your cart is saved for this visit. Orders and payments are not available yet.
             </p>
           </>
         ) : (
           <div className="selection-empty">
             <span>❋</span>
-            <h3>Your selection is waiting.</h3>
-            <p>Save a Paithani saree here while you explore the collection.</p>
+            <h3>Your cart is waiting.</h3>
+            <p>Add a Paithani saree here while you explore the collection.</p>
             <AppButton onClick={onClose}>Continue exploring</AppButton>
           </div>
         )}

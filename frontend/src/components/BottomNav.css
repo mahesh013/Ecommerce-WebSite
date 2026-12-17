@@ -73,6 +73,6 @@
     min-width: 55px;
   }
   .site-shell.has-bottom-nav {
-    padding-bottom: calc(59px + env(safe-area-inset-bottom));
+    padding-bottom: calc(132px + env(safe-area-inset-bottom));
   }
 }

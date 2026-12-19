@@ -370,7 +370,7 @@
 
 @media (max-width: 700px) {
   .shop-section {
-    padding: 24px 5% 62px;
+    padding: 0 5% 62px;
   }
 
   .catalog-heading,
@@ -458,7 +458,7 @@
     overflow-x: auto;
     margin-right: -5.5%;
     margin-left: -5.5%;
-    padding: 10px 5.5%;
+    padding: 2px 5.5%;
     border-right: 0;
     border-left: 0;
     scrollbar-width: none;
@@ -488,7 +488,12 @@
 
   .filter-bar select {
     max-width: 118px;
+    height: 23px;
     padding: 0 5px;
+  }
+
+  .filter-bar input:not([type='checkbox']) {
+    height: 23px;
   }
 
   .price-filter input {
@@ -501,7 +506,7 @@
 
   .saved-filter,
   .clear-filters {
-    min-height: 32px;
+    min-height: 23px;
     padding: 0 7px;
     font-size: 9px;
   }

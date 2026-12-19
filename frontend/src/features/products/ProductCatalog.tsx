@@ -284,6 +284,18 @@ export function ProductCatalog({
           {visibleProducts.length === 1 ? 'saree' : 'sarees'}
           {query.trim() && <span> matching “{query.trim()}”</span>}
         </span>
+        <label className="mobile-category-filter">
+          Category
+          <AppSelect
+            value={category}
+            onChange={(event) => selectCategory(event.target.value)}
+          >
+            <option>{ALL_CATEGORIES}</option>
+            {categories.map((item) => (
+              <option key={item.name}>{item.name}</option>
+            ))}
+          </AppSelect>
+        </label>
         <label>
           Colour
           <AppSelect value={color} onChange={(event) => setColor(event.target.value)}>

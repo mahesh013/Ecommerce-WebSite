@@ -154,7 +154,7 @@ export function ProductCatalog({
     setCategory(nextCategory)
     setCollectionId(null)
     document
-      .getElementById('shop')
+      .getElementById('product-grid')
       ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 

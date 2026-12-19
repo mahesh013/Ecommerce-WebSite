@@ -195,23 +195,36 @@
 }
 @media (max-width: 760px) {
   .site-header {
-    grid-template-columns: 1fr auto;
-    gap: 8px 14px;
-    min-height: 104px;
-    padding: 10px 5%;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 10px;
+    min-height: 68px;
+    padding: 8px 4%;
+  }
+  .wordmark {
+    font-size: 25px;
+  }
+  .wordmark small {
+    margin-top: 4px;
+    font-size: 6px;
+    letter-spacing: 0.09em;
   }
   .header-nav {
     display: none;
   }
   .search-area {
-    grid-column: 1 / -1;
-    grid-row: 2;
-  }
-  .header-search {
-    height: 34px;
-  }
-  .header-actions {
     grid-column: 2;
     grid-row: 1;
+    width: 100%;
+  }
+  .header-search {
+    height: 32px;
+    gap: 6px;
+    padding: 0 7px;
+  }
+  .header-search input {
+    font-size: 9px;
+  }
+  .header-actions {
+    display: none;
   }
 }

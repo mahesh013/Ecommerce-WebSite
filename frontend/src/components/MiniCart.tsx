@@ -5,15 +5,16 @@ import './MiniCart.css'
 type Props = {
   count: number
   subtotal: number
+  image?: string
   onOpen: () => void
 }
 
-export function MiniCart({ count, subtotal, onOpen }: Props) {
+export function MiniCart({ count, subtotal, image, onOpen }: Props) {
   if (!count) return null
 
   return (
     <AppButton className="mini-cart" onClick={onOpen}>
-      <span className="mini-cart-count">{count}</span>
+      {image && <img className="mini-cart-image" src={image} alt="" />}
       <span className="mini-cart-label">
         View cart <small>{count} {count === 1 ? 'item' : 'items'}</small>
       </span>

@@ -154,6 +154,7 @@ function App() {
             <MiniCart
               count={selection.count}
               subtotal={selection.subtotal}
+              image={store.products.find((product) => product.id === selection.items[0]?.productId)?.image}
               onOpen={() => setSelectionOpen(true)}
             />
           )}
